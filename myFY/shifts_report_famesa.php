@@ -112,11 +112,11 @@ if (!$admin) {
 
                                             <div class="col-12 col-md-auto me-md-4 mb-3">
                                                 <button type="button" class="btn btn-primary btn-user" id="btnBuscar" onclick="loadShiftsReportFamesa()">
-                                                    <i class="fas fa-search mr-2"></i>Buscar
+                                                    <i class="fas fa-search"></i>Buscar
                                                 </button>
 
                                                 <button type="button" class="btn btn-success btn-user" id="btnPrintShiftsReportFamesa" onclick="printShiftsReportFamesa()" disabled>
-                                                    <i class="fas fa-print mr-2"></i>Imprimir
+                                                    <i class="fas fa-print"></i>Imprimir
                                                 </button>
                                             </div>
                                         </div>
@@ -244,7 +244,7 @@ function loadShiftsReportFamesa() {
     },
 
     complete() {
-      $btn.prop('disabled', false).html('<i class="fas fa-search mr-2"></i>Buscar');
+      $btn.prop('disabled', false).html('<i class="fas fa-search"></i>Buscar');
     }
   });
 }

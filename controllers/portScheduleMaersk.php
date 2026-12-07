@@ -55,6 +55,8 @@ ob_start();
 
 <h1 class='h3 mb-1 text-gray-800 d-inline'>Listado</h1>
 <em>(Total: <span id='totalPortCalls'><?php echo number_format($totalPortCalls, 0, ',', '.')?></span>)</em>
+</br></br>
+
 <?php foreach (($data['portCalls'] ?? []) as $row): ?>
     <?php
     $fechaLlegada = new DateTime($row['arrivalTime']);

@@ -79,7 +79,7 @@ $modals = new Modals($infoCfg, $arrayDivision, $releasedTime, $updateTime);
                                             </div>
 
                                             <div class="col-sm-3">
-                                                <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-search mr-2"></i>Buscar</button>
+                                                <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-search"></i>Buscar</button>
                                             </div>
                                         </div>
                                     </form>
@@ -89,9 +89,11 @@ $modals = new Modals($infoCfg, $arrayDivision, $releasedTime, $updateTime);
                     </div>
 
                     <!-- Tabla de Tracking -->
-					<?php if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['container'])) {?>
-                    <?php echo $tracking->getTableTracking($_POST['container']); ?>
-                    <?php }?>
+					<?php
+                        if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['container'])) {
+                            echo $tracking->getTableTracking($_POST['container']);
+                        }
+                    ?>
                 </div>
                 <!-- container-fluid -->
             </div>

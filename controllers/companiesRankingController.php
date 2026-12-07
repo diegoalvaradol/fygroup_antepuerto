@@ -1,5 +1,4 @@
 <?php
-
 require_once __DIR__ . '/../controllers/dashboardResponse.php';
 
 dashboardResponse(function ($db) {

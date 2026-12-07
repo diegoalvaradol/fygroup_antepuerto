@@ -112,7 +112,7 @@ if (!$admin) {
 
                                             <div class="col-sm-4" style="margin-top: 30px;">
                                                 <button type="button" class="btn btn-primary btn-user" id="btnBuscar" onclick="loadShiftsReport()">
-                                                    <i class="fas fa-search mr-2"></i>Buscar
+                                                    <i class="fas fa-search"></i>Buscar
                                                 </button>
 
                                                 <button type="button" class="btn btn-success btn-user" id="btnExcel" onclick="exportShift(1,0)" disabled>
@@ -270,7 +270,7 @@ function loadShiftsReport() {
       const remaining = Math.max(MIN_TIME - elapsed, 0);
 
       setTimeout(function () {
-        $btn.prop('disabled', false).html('<i class="fas fa-search mr-2"></i>Buscar');
+        $btn.prop('disabled', false).html('<i class="fas fa-search"></i>Buscar');
         $('#loader').hide();
         $div.show();
       }, remaining);

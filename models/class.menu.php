@@ -146,11 +146,20 @@ class menu extends iQuery
                 ],
             ],
             [
-                'title' => 'Gestión',
+                'title' => 'Monitoreo y Control',
                 'icon' => 'fa-gauge-high',
-                'id' => 'collapseControlGestion',
+                'id' => 'collapseMonitoreoControl',
                 'items' => [
-                    ['label' => 'Gestión Antepuerto', 'link' => generateSecureLink('antepuerto_management')],
+                    ['label' => 'Monitoreo Antepuerto', 'link' => generateSecureLink('antepuerto_management')],
+                ],
+            ],
+            [
+                'title' => 'Personas',
+                'icon' => 'fa-users',
+                'id' => 'collapsePersonas',
+                'items' => [
+                    ['label' => 'Contratos', 'link' => generateSecureLink('contracts')],
+                    ['label' => 'Usuarios', 'link' => generateSecureLink('enter_user')],
                 ],
             ],
             [
@@ -159,14 +168,6 @@ class menu extends iQuery
                 'id' => 'collapsePrecio',
                 'items' => [
                     ['label' => 'Lista de Tarifas ', 'link' => generateSecureLink('list_price_indicators')],
-                ],
-            ],
-            [
-                'title' => 'Usuarios',
-                'icon' => 'fa-users',
-                'id' => 'collapseUser',
-                'items' => [
-                    ['label' => 'Usuarios', 'link' => generateSecureLink('enter_user')],
                 ],
             ],
             [

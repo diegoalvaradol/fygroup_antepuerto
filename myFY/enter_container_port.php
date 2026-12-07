@@ -87,152 +87,152 @@ $modals = new Modals($infoCfg, $arrayDivision, $releasedTime, $updateTime);
                                 </div>
 
                                 <div class="card-body">
-                                        <form class="form-container" id="inContainerForm">
-                                            <div class="form-group row">
-                                                <div class="col-sm-2">
-                                                    <label for="countervessel" class="mr-2 text-gray-800 font-weight-bold">N° de Camión</label>
-                                                    <input type="text" class="form-control form-control-user" id="countervessel" name="countervessel" placeholder="Ingresa número" style="max-width: 150px;">
-                                                    <small class="text-danger" id="error-countervessel"></small>
-                                                </div>
+                                    <form class="form-container" id="inContainerForm">
+                                        <div class="form-group row">
+                                            <div class="col-sm-2">
+                                                <label for="countervessel" class="mr-2 text-gray-800 font-weight-bold">N° de Camión</label>
+                                                <input type="text" class="form-control form-control-user" id="countervessel" name="countervessel" placeholder="Ingresa número" style="max-width: 150px;">
+                                                <small class="text-danger" id="error-countervessel"></small>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <div class="col-sm-6">
+                                                <label for="vessel" class="text-gray-800 font-weight-bold">Motonave</label>
+                                                <i class="fas fa-info-circle text-info" role="right" data-toggle="popover" data-trigger="hover focus" data-placement="right" data-content="Solo muestra aquellas motonaves que están en estado abierto."></i>
+                                                <select class="form-control select2 form-control-user" id="vessel" name="vessel">
+                                                    <option value="-">Seleccione una motonave...</option>
+                                                </select>
+                                                <small class="text-danger" id="error-vessel"></small>
                                             </div>
 
-                                            <div class="form-group row">
-                                                <div class="col-sm-6">
-                                                    <label for="vessel" class="text-gray-800 font-weight-bold">Motonave</label>
-                                                    <i class="fas fa-info-circle text-info" role="right" data-toggle="popover" data-trigger="hover focus" data-placement="right" data-content="Solo muestra aquellas motonaves que están en estado abierto."></i>
-                                                    <select class="form-control select2 form-control-user" id="vessel" name="vessel">
-                                                        <option value="-">Seleccione una motonave...</option>
-                                                    </select>
-                                                    <small class="text-danger" id="error-vessel"></small>
-                                                </div>
+                                            <div class="col-sm-3">
+                                                <label for='voyage' class='text-gray-800 font-weight-bold'>Información de Motonave</label>
+                                                </br>
+                                                <small id="info-vessel"></small>
+                                            </div>
+                                        </div>
 
-                                                <div class="col-sm-3">
-                                                    <label for='voyage' class='text-gray-800 font-weight-bold'>Información de Motonave</label>
-                                                    </br>
-                                                    <small id="info-vessel"></small>
-                                                </div>
+                                        <div class="form-group row">
+                                            <div class="col-sm-6">
+                                                <label for="carplate" class="text-gray-800 font-weight-bold">Patente</label>
+                                                <select class="form-control select2 form-control-user" id="carplate" name="carplate">
+                                                    <option value="-">Seleccione una patente...</option>
+                                                </select>
+                                                <small class="text-danger" id="error-carplate"></small>
                                             </div>
 
-                                            <div class="form-group row">
-                                                <div class="col-sm-6">
-                                                    <label for="carplate" class="text-gray-800 font-weight-bold">Patente</label>
-                                                    <select class="form-control select2 form-control-user" id="carplate" name="carplate">
-                                                      <option value="-">Seleccione una patente...</option>
-                                                    </select>
-                                                    <small class="text-danger" id="error-carplate"></small>
-                                                </div>
+                                            <div class="col-sm-6">
+                                                <label for="guidenumber" class="text-gray-800 font-weight-bold">N° de Guía</label>
+                                                <input type="text" class="form-control form-control-user" id="guidenumber" name="guidenumber" placeholder="N° de Guía (Ej: 123 ó 123, 456)">
+                                                <small class="text-danger" id="error-guidenumber"></small>
+                                            </div>
+                                        </div>
 
-                                                <div class="col-sm-6">
-                                                    <label for="guidenumber" class="text-gray-800 font-weight-bold">N° de Guía</label>
-                                                    <input type="text" class="form-control form-control-user" id="guidenumber" name="guidenumber" placeholder="N° de Guía (Ej: 123 ó 123, 456)">
-                                                    <small class="text-danger" id="error-guidenumber"></small>
-                                                </div>
+                                        <div class="form-group row">
+                                            <div class="col-sm-6">
+                                                <label for="container" class="text-gray-800 font-weight-bold">Contenedor</label>
+                                                <input type="text" class="form-control form-control-user" id="container" name="container" minlength="11" maxlength="11" onblur="validarContenedor(this.value)" placeholder="Contenedor Ej:(UETU6168056)">
+                                                <small class="text-danger" id="error-container"></small>
                                             </div>
 
-                                            <div class="form-group row">
-                                                <div class="col-sm-6">
-                                                    <label for="container" class="text-gray-800 font-weight-bold">Contenedor</label>
-                                                    <input type="text" class="form-control form-control-user" id="container" name="container" minlength="11" maxlength="11" onblur="validarContenedor(this.value)" placeholder="Contenedor Ej:(UETU6168056)">
-                                                    <small class="text-danger" id="error-container"></small>
-                                                </div>
+                                            <div class="col-sm-6">
+                                                <label for="sealnumber" class="text-gray-800 font-weight-bold">Sello Naviera</label>
+                                                <input type="text" class="form-control form-control-user" id="sealnumber" name="sealnumber" placeholder="N° de Sello">
+                                                <small class="text-danger" id="error-sealnumber"></small>
+                                            </div>
+                                        </div>
 
-                                                <div class="col-sm-6">
-                                                    <label for="sealnumber" class="text-gray-800 font-weight-bold">Sello Naviera</label>
-                                                    <input type="text" class="form-control form-control-user" id="sealnumber" name="sealnumber" placeholder="N° de Sello">
-                                                    <small class="text-danger" id="error-sealnumber"></small>
-                                                </div>
+                                        <div class="form-group row">
+                                            <div class="col-sm-6">
+                                                <label for="exporter" class="text-gray-800 font-weight-bold">Exportador</label>
+                                                <select class="form-control select2 form-control-user" id="exporter" name="exporter" onchange="setAgency(this.value)">
+                                                    <option value="-">Seleccione un exportador...</option>
+                                                </select>
+                                                <small class="text-danger" id="error-exporter"></small>
                                             </div>
 
-                                            <div class="form-group row">
-                                                <div class="col-sm-6">
-                                                    <label for="exporter" class="text-gray-800 font-weight-bold">Exportador</label>
-                                                    <select class="form-control select2 form-control-user" id="exporter" name="exporter" onchange="setAgency(this.value)">
-                                                        <option value="-">Seleccione un exportador...</option>
-                                                    </select>
-                                                    <small class="text-danger" id="error-exporter"></small>
-                                                </div>
+                                            <div class="col-sm-6">
+                                                <label for="agency" class="text-gray-800 font-weight-bold">Agencia</label>
+                                                <select class="form-control select2 form-control-user" id="agency" name="agency">
+                                                    <option value="-">Seleccione una agencia...</option>
+                                                </select>
+                                                <small class="text-danger" id="error-agency"></small>
+                                            </div>
+                                        </div>
 
-                                                <div class="col-sm-6">
-                                                    <label for="agency" class="text-gray-800 font-weight-bold">Agencia</label>
-                                                    <select class="form-control select2 form-control-user" id="agency" name="agency">
-                                                      <option value="-">Seleccione una agencia...</option>
-                                                    </select>
-                                                    <small class="text-danger" id="error-agency"></small>
-                                                </div>
+                                        <div class="form-group row">
+                                            <div class="col-sm-6">
+                                                <label for="palletsquantity" class="text-gray-800 font-weight-bold">Pallets</label>
+                                                <input type="number" class="form-control form-control-user" id="palletsquantity" name="palletsquantity" min="0" max="40" step="1" oninput="validarMaximo(this)" value="20" placeholder="N° de Pallets">
+                                                <small class="text-danger" id="error-palletsquantity"></small>
                                             </div>
 
-                                            <div class="form-group row">
-                                                <div class="col-sm-6">
-                                                    <label for="palletsquantity" class="text-gray-800 font-weight-bold">Pallets</label>
-                                                    <input type="number" class="form-control form-control-user" id="palletsquantity" name="palletsquantity" min="0" max="40" step="1" oninput="validarMaximo(this)" value="20" placeholder="N° de Pallets">
-                                                    <small class="text-danger" id="error-palletsquantity"></small>
-                                                </div>
-
-                                                <div class="col-sm-6">
-                                                    <label for="cellphonedriver" class="text-gray-800 font-weight-bold">N° de Teléfono</label>
-                                                    <div class="input-group">
-                                                      <div class="input-group-prepend">
-                                                        <span class="input-group-text" id="inputGroup-sizing-default"><img src="https://flagcdn.com/w20/cl.png" alt="Chile" style="width:20px; height:auto; margin-right:5px;">+56</span>
-                                                      </div>
-                                                      <input type="tel" class="form-control form-control-user" id="cellphonedriver" name="cellphonedriver" maxlength="9" pattern="\d{9}" oninput="limitarTelefono(this)" placeholder="9 XXXX XXXX">
+                                            <div class="col-sm-6">
+                                                <label for="cellphonedriver" class="text-gray-800 font-weight-bold">N° de Teléfono</label>
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                    <span class="input-group-text" id="inputGroup-sizing-default"><img src="https://flagcdn.com/w20/cl.png" alt="Chile" style="width:20px; height:auto; margin-right:5px;">+56</span>
                                                     </div>
-
-                                                    <small class="text-danger" id="error-cellphonedriver"></small>
+                                                    <input type="tel" class="form-control form-control-user" id="cellphonedriver" name="cellphonedriver" maxlength="9" pattern="\d{9}" oninput="limitarTelefono(this)" placeholder="9 XXXX XXXX">
                                                 </div>
+
+                                                <small class="text-danger" id="error-cellphonedriver"></small>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <div class="col-sm-6">
+                                                <label for="exporter" class="text-gray-800 font-weight-bold">Fecha y Hora de Entrada</label>
+                                                <input type="datetime-local" class="form-control form-control-user" id="datein" name="datein">
+                                                <small class="text-danger" id="error-datein"></small>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <div class="col-sm-6">
+                                                <label for="comodity" class="text-gray-800 font-weight-bold">Condición</label>
+                                                <select class="form-control select2 form-control-user" id="comodity" name="comodity">
+                                                    <option value="-" selected>Seleccione una condición...</option>
+                                                    <option value="No Fumigado">No Fumigado</option>
+                                                    <option value="USDA">USDA</option>
+                                                    <option value="System Approach">System Approach</option>
+                                                </select>
+                                                <small class="text-danger" id="error-comodity"></small>
                                             </div>
 
-                                            <div class="form-group row">
-                                                <div class="col-sm-6">
-                                                    <label for="exporter" class="text-gray-800 font-weight-bold">Fecha y Hora de Entrada</label>
-                                                    <input type="datetime-local" class="form-control form-control-user" id="datein" name="datein">
-                                                    <small class="text-danger" id="error-datein"></small>
-                                                </div>
+                                            <div class="col-sm-6">
+                                                <label for="booking" class="text-gray-800 font-weight-bold">Reserva (Booking)</label>
+                                                <input type="text" class="form-control form-control-user" id="booking" name="booking" placeholder="N° de Booking">
+                                                <small class="text-danger" id="error-booking"></small>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <div class="col-sm-6">
+                                                <label for="stay" class="text-gray-800 font-weight-bold">Estadía</label>
+                                                <input type="text" class="form-control form-control-user" id="stay" name="stay" placeholder="Estadía">
+                                                <small class="text-danger" id="error-stay"></small>
                                             </div>
 
-                                            <div class="form-group row">
-                                                <div class="col-sm-6">
-                                                    <label for="comodity" class="text-gray-800 font-weight-bold">Condición</label>
-                                                    <select class="form-control select2 form-control-user" id="comodity" name="comodity">
-                                                        <option value="-" selected>Seleccione una condición...</option>
-                                                        <option value="No Fumigado">No Fumigado</option>
-                                                        <option value="USDA">USDA</option>
-                                                        <option value="System Approach">System Approach</option>
-                                                    </select>
-                                                    <small class="text-danger" id="error-comodity"></small>
-                                                </div>
-
-                                                <div class="col-sm-6">
-                                                    <label for="booking" class="text-gray-800 font-weight-bold">Reserva (Booking)</label>
-                                                    <input type="text" class="form-control form-control-user" id="booking" name="booking" placeholder="N° de Booking">
-                                                    <small class="text-danger" id="error-booking"></small>
-                                                </div>
+                                            <div class="col-sm-6">
+                                                <label for="observations" class="text-gray-800 font-weight-bold">Observaciones</label>
+                                                <input type="text" class="form-control form-control-user" id="observations" name="observations" placeholder="Observaciones">
+                                                <small class="text-danger" id="error-observations"></small>
                                             </div>
+                                        </div>
 
-                                            <div class="form-group row">
-                                                <div class="col-sm-6">
-                                                    <label for="stay" class="text-gray-800 font-weight-bold">Estadía</label>
-                                                    <input type="text" class="form-control form-control-user" id="stay" name="stay" placeholder="Estadía">
-                                                    <small class="text-danger" id="error-stay"></small>
-                                                </div>
-
-                                                <div class="col-sm-6">
-                                                    <label for="observations" class="text-gray-800 font-weight-bold">Observaciones</label>
-                                                    <input type="text" class="form-control form-control-user" id="observations" name="observations" placeholder="Observaciones">
-                                                    <small class="text-danger" id="error-observations"></small>
-                                                </div>
-                                            </div>
-
-                                            <input type="hidden" id="origin" name="origin" value="1">
-                                            <input type="hidden" id="cntId" name="cntId" value="0">
-                                            <input type="hidden" id="isUpdate" name="isUpdate" value="0">
-                                            <input type="hidden" id="createdby" name="createdby" value="<?php echo $_SESSION['user']['run']; ?>">
-                                            <input type="hidden" name="page" value="<?php echo $paginaActual; ?>">
-                                            <button id="loadBtn" type="button" class="btn btn-primary btn-sm btn-user" onclick="saveInContainer()">
-                                              <span id="loadBtnText"><i class="fas fa-check-circle mr-2"></i>Guardar</span>
-                                              <span id="loadBtnSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
-                                            </button>
-                                            <button type="reset" class='btn btn-warning btn-sm btn-user' onclick='location.href=window.location.href'><i class='fas fa-eraser mr-2'></i>Limpiar</button>
-                                      </form>
+                                        <input type="hidden" id="origin" name="origin" value="1">
+                                        <input type="hidden" id="cntId" name="cntId" value="0">
+                                        <input type="hidden" id="isUpdate" name="isUpdate" value="0">
+                                        <input type="hidden" id="createdby" name="createdby" value="<?php echo $_SESSION['user']['run']; ?>">
+                                        <input type="hidden" name="page" value="<?php echo $paginaActual; ?>">
+                                        <button id="loadBtn" type="button" class="btn btn-primary btn-sm btn-user" onclick="saveInContainer()">
+                                            <span id="loadBtnText"><i class="fas fa-check-circle mr-2"></i>Guardar</span>
+                                            <span id="loadBtnSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                                        </button>
+                                        <button type="reset" class='btn btn-warning btn-sm btn-user' onclick='location.href=window.location.href'><i class='fas fa-eraser'></i>Limpiar</button>
+                                    </form>
                                 </div>
                             </div>
                         </div>
