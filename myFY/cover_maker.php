@@ -84,7 +84,6 @@ $modals = new Modals($infoCfg, $arrayDivision, $releasedTime, $updateTime);
                                 <div class="card-body">
                                     <form class="form-container" id="coverMakerForm">
                                         <div class="form-group row justify-content-center">
-                                          <!-- Exportador -->
                                             <div class="col-sm-2">
                                                 <label for="vessel" class="text-gray-800 font-weight-bold">Motonave</label>
                                                 <select class="form-control select2 form-control-user" id="vessel" name="vessel">
@@ -116,7 +115,6 @@ $modals = new Modals($infoCfg, $arrayDivision, $releasedTime, $updateTime);
                                     </form>
                                 </div>
                             </div>
-                            <h1 class="h3 mb-1 text-gray-800">Portada</h1>
 
                             <div id="loader" style="display:none; text-align:center; padding:20px;">
                                 <i class="fas fa-spinner fa-spin fa-3x" style="color: #4e73df;"></i></br> Generando portada...
@@ -232,6 +230,7 @@ var coverMaker = function() {
       currentPdfUrl = URL.createObjectURL(blob);
 
       $div.html(`
+        <h1 class="h3 mb-1 text-gray-800">Portada</h1>
         <iframe
           src="${currentPdfUrl}"
           width="100%"
@@ -239,7 +238,7 @@ var coverMaker = function() {
           style="border:none;"
           loading="lazy">
         </iframe>
-      `).show();
+      `).slideDown();
     },
 
     error(xhr, status, error) {
@@ -249,7 +248,7 @@ var coverMaker = function() {
         <div class="alert alert-danger">
             Error al generar el documento.
         </div>
-      `).show();
+      `).slideDown();
     },
 
     complete() {

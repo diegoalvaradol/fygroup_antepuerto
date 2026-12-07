@@ -25,6 +25,7 @@ $sideBarSSL = menu::sideBarSSL();
 $mainTapBarSSL = menu::mainTapBarSSL();
 $footer = menu::footerSSL();
 $top = UIComponents::scrollToTopButton();
+$seasons = get::arraySeasons(0);
 $modals = new Modals($infoCfg, $arrayDivision, $releasedTime, $updateTime);
 
 /* Validar superadmin */
@@ -98,7 +99,7 @@ if (!$admin) {
                                                 <select class="form-control select2 form-control-user" id="seasons" name="seasons">
                                                     <option value="">Seleccione una temporada...</option>
                                                     <option value="all">Todas las temporadas</option>
-                                                    <?php foreach (get::arraySeasons() as $index => $period): ?>
+                                                    <?php foreach ($seasons as $index => $period): ?>
                                                         <option value="<?= $index ?>">
                                                             <?= htmlspecialchars($period['label']) ?>
                                                         </option>
@@ -109,7 +110,7 @@ if (!$admin) {
 
                                             <div class="col-sm-4" style="margin-top: 30px;">
                                                 <button type="button" class="btn btn-primary btn-user" id="btnBuscar" onclick="loadSeasonsReport()">
-                                                    <i class="fas fa-search mr-2"></i>Buscar
+                                                    <i class="fas fa-search"></i>Buscar
                                                 </button>
 
                                                 <button type="button" class="btn btn-success btn-user" id="btnExcel" onclick="exportSeason()" disabled>
@@ -251,7 +252,7 @@ var loadSeasonsReport = function() {
       const remaining = Math.max(MIN_TIME - elapsed, 0);
 
       setTimeout(function () {
-        $btn.prop('disabled', false).html('<i class="fas fa-search mr-2"></i>Buscar');
+        $btn.prop('disabled', false).html('<i class="fas fa-search"></i>Buscar');
         $('#loader').hide();
         $div.show();
       }, remaining);

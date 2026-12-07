@@ -110,7 +110,7 @@ $modals = new Modals($infoCfg, $arrayDivision, $releasedTime, $updateTime);
 
                                             <div class="col-12 col-md-auto mb-3">
                                                 <button type="button" class="btn btn-primary btn-user" id="btnBuscar" onclick="loadPDF()">
-                                                    <i class="fas fa-search mr-2"></i>Buscar
+                                                    <i class="fas fa-search"></i>Buscar
                                                 </button>
                                             </div>
                                         </div>
@@ -234,7 +234,7 @@ function loadPDF() {
 
     $('#btnBuscar')
       .prop('disabled', false)
-      .html('<i class="fas fa-search mr-2"></i>Buscar');
+      .html('<i class="fas fa-search"></i>Buscar');
   };
 
   // manejar error real (PDF no existe)
@@ -247,7 +247,7 @@ function loadPDF() {
 
     $('#btnBuscar')
       .prop('disabled', false)
-      .html('<i class="fas fa-search mr-2"></i>Buscar');
+      .html('<i class="fas fa-search"></i>Buscar');
   };
 
   // cargar PDF
