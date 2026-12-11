@@ -90,7 +90,7 @@ if (!$admin) {
 
                                 <div class="card-body" style="align-self:anchor-center;">
                                     <button type="button" class="btn btn-info btn-lg" onclick="window.open('https://sway.cloud.microsoft/U5rT4hqClDmMHjqE?ref=Link', '_blank')">
-                                        <i class="fas fa-fw fa-ship mr-2"></i>Itinerarios Maersk
+                                        <i class="fas fa-fw fa-ship"></i>Itinerarios Maersk
                                     </button>
                                 </div>
                             </div>

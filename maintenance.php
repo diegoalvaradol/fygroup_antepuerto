@@ -57,7 +57,7 @@ $period = getPeriodInfo($status['maintenance_start'], $status['maintenance_end']
                         </p>
 
                         <div class="alert alert-primary mt-4 mb-4">
-                            <i class="fas fa-clock mr-2"></i>
+                            <i class="fas fa-clock"></i>
 
                             Duración estimada:
 
@@ -108,7 +108,7 @@ $period = getPeriodInfo($status['maintenance_start'], $status['maintenance_end']
                         <div class="maintenance-progress mt-4">
                             <div class="d-flex justify-content-between align-items-center mb-2">
                                 <span class="text-muted">
-                                    <i class="fas fa-tools mr-2"></i>
+                                    <i class="fas fa-tools"></i>
                                     Mantención programada
                                 </span>
                             </div>
@@ -220,13 +220,13 @@ $period = getPeriodInfo($status['maintenance_start'], $status['maintenance_end']
                         <!-- Soporte -->
                         <div class="mt-3">
                             <a href="https://wa.me/56923816700?text=Hola%20necesito%20ayuda" target="_blank" class="btn btn-outline-success btn-lg">
-                                <i class="fab fa-whatsapp mr-2"></i>Soporte por WhatsApp
+                                <i class="fab fa-whatsapp"></i>Soporte por WhatsApp
                             </a>
                         </div>
 
                         <div class="mt-3">
                             <button type="button" class="btn btn-fy btn-lg" onclick="location.reload();">
-                                <i class="fas fa-sync-alt mr-2"></i>Reintentar
+                                <i class="fas fa-sync-alt"></i>Reintentar
                             </button>
                         </div>
                     </div>

@@ -220,7 +220,7 @@ function loadPDF() {
   // loading UI
   $('#btnBuscar')
     .prop('disabled', true)
-    .html('<i class="fas fa-spinner fa-spin mr-2"></i>Cargando...');
+    .html('<i class="fas fa-spinner fa-spin"></i>Cargando...');
 
   $('#divFrame').hide();
 

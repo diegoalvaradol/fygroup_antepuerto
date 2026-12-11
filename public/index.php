@@ -122,7 +122,7 @@
 
             <!-- FUNCIONALIDADES -->
             <h4 class="text-primary font-weight-bold mb-3">
-                <i class="fas fa-cogs mr-2"></i>
+                <i class="fas fa-cogs"></i>
                 Funcionalidades
             </h4>
 
@@ -152,7 +152,7 @@
 
             <!-- INTEGRACIONES -->
             <h4 class="text-primary font-weight-bold mb-3">
-                <i class="fas fa-plug mr-2"></i>
+                <i class="fas fa-plug"></i>
                 Integraciones
             </h4>
 
@@ -204,7 +204,7 @@
 
             <!-- FRAMEWORK -->
             <h4 class="text-primary font-weight-bold mb-3">
-                <i class="fas fa-layer-group mr-2"></i>
+                <i class="fas fa-layer-group"></i>
                 Plataforma FYGroup
             </h4>
 
@@ -243,7 +243,7 @@
 
             <!-- TECNOLOGÍAS -->
             <h4 class="text-primary font-weight-bold mb-3">
-                <i class="fas fa-laptop-code mr-2"></i>
+                <i class="fas fa-laptop-code"></i>
                 Tecnologías
             </h4>
 

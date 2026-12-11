@@ -173,7 +173,7 @@ function loadEpcoProgram() {
   const container = $('#divFrame');
   const btnPrint = $('#btnPrintEpcoProgram');
 
-  btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin mr-2"></i>Cargando...');
+  btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i>Cargando...');
 
   container.hide().empty();
   btnPrint.prop('disabled', true);

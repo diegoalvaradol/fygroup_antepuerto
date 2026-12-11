@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../vendor/autoload.php';
 require_once __DIR__ . '/../config/includes.php';
-session_start();
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
@@ -697,7 +700,6 @@ class outerPort extends iQuery
             intdiv($segundos, 3600),
             intdiv($segundos % 3600, 60),
             $segundos % 60
-
         );
     }
 
@@ -707,7 +709,7 @@ class outerPort extends iQuery
         $infoCfg = json_decode($cfg->getInfo(1), true);
 
         $total = $this->getTotalTrucksInAnpuerto(true);
-        $capacity =$infoCfg['goals'];
+        $capacity = $infoCfg['goals'];
 
         return (int) ($capacity - $total);
     }
@@ -2559,220 +2561,220 @@ class outerPort extends iQuery
 
         ob_start();
         ?>
-            <!DOCTYPE html>
-            <html lang="es-CL">
-                <head>
-                    <meta charset="UTF-8">
-                    <style>
-                        body {
-                            font-family: Arial, sans-serif;
-                            font-size: 10px;
-                            color: #333;
-                        }
+        <!DOCTYPE html>
+        <html lang="es-CL">
+            <head>
+                <meta charset="UTF-8">
+                <style>
+                    body {
+                        font-family: Arial, sans-serif;
+                        font-size: 10px;
+                        color: #333;
+                    }
 
-                        h2 {
-                            text-align: center;
-                            margin-bottom: 10px;
-                        }
+                    h2 {
+                        text-align: center;
+                        margin-bottom: 10px;
+                    }
 
-                        table {
-                            width: 100%;
-                            border-collapse: collapse;
-                            margin-top: 10px;
-                        }
+                    table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        margin-top: 10px;
+                    }
 
-                        th {
-                            background: #4e73df;
-                            color: #fff;
-                            font-size: 10px;
-                            padding: 6px;
-                            border: 1px solid #ddd;
-                        }
+                    th {
+                        background: #4e73df;
+                        color: #fff;
+                        font-size: 10px;
+                        padding: 6px;
+                        border: 1px solid #ddd;
+                    }
 
-                        td {
-                            border: 1px solid #ddd;
-                            padding: 5px;
-                            font-size: 9px;
-                        }
+                    td {
+                        border: 1px solid #ddd;
+                        padding: 5px;
+                        font-size: 9px;
+                    }
 
-                        tr:nth-child(even) {
-                            background: #f9f9f9;
-                        }
+                    tr:nth-child(even) {
+                        background: #f9f9f9;
+                    }
 
-                        .header-box {
-                            text-align: center;
-                            margin-bottom: 15px;
-                        }
+                    .header-box {
+                        text-align: center;
+                        margin-bottom: 15px;
+                    }
 
-                        .header-box img {
-                            height: 50px;
-                            margin-bottom: 10px;
-                        }
+                    .header-box img {
+                        height: 50px;
+                        margin-bottom: 10px;
+                    }
 
-                        .totales {
-                            background: #d9d9d9;
-                            font-weight: bold;
-                        }
+                    .totales {
+                        background: #d9d9d9;
+                        font-weight: bold;
+                    }
 
-                        .signature {
-                            position: fixed;
-                            bottom: 35px;
-                            left: 0;
-                            width: 100%;
-                            text-align: center;
-                        }
+                    .signature {
+                        position: fixed;
+                        bottom: 35px;
+                        left: 0;
+                        width: 100%;
+                        text-align: center;
+                    }
 
-                        .signature-logo {
-                            height: 75px;
-                            display: block;
-                            margin: 0 auto 8px auto;
-                            opacity: 0.95;
-                            transform: rotate(-15deg);
-                        }
+                    .signature-logo {
+                        height: 75px;
+                        display: block;
+                        margin: 0 auto 8px auto;
+                        opacity: 0.95;
+                        transform: rotate(-15deg);
+                    }
 
-                        .signature-text {
-                            font-size: 10px;
-                            color: #000;
-                            line-height: 1.4;
-                        }
+                    .signature-text {
+                        font-size: 10px;
+                        color: #000;
+                        line-height: 1.4;
+                    }
 
-                        .footer {
-                            position: fixed;
-                            bottom: 15px;
-                            left: 0;
-                            width: 100%;
-                            text-align: center;
-                            font-size: 10px;
-                            color: #000;
-                        }
-                    </style>
-                </head>
+                    .footer {
+                        position: fixed;
+                        bottom: 15px;
+                        left: 0;
+                        width: 100%;
+                        text-align: center;
+                        font-size: 10px;
+                        color: #000;
+                    }
+                </style>
+            </head>
 
-                <body>
-                    <div class="header-box">
-                        <img src="../logos/logo-fygroup.png" alt="FYGroup Logo">
+            <body>
+                <div class="header-box">
+                    <img src="../logos/logo-fygroup.png" alt="FYGroup Logo">
 
-                        <h2>Reporte Turno Antepuerto</h2>
-                        <h3><?= $shiftName ?></h3>
+                    <h2>Reporte Turno Antepuerto</h2>
+                    <h3><?= $shiftName ?></h3>
 
-                        <strong>Desde:</strong>
-                        <?= date('d-m-Y H:i', strtotime($inicioDatetime)) ?>
+                    <strong>Desde:</strong>
+                    <?= date('d-m-Y H:i', strtotime($inicioDatetime)) ?>
 
-                        &nbsp;&nbsp;
+                    &nbsp;&nbsp;
 
-                        <strong>Hasta:</strong>
-                        <?= date('d-m-Y H:i', strtotime($finDatetime)) ?>
-                    </div>
+                    <strong>Hasta:</strong>
+                    <?= date('d-m-Y H:i', strtotime($finDatetime)) ?>
+                </div>
 
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>#</th>
-                                <th>Estado</th>
-                                <th>Origen</th>
-                                <th>Patente</th>
-                                <th>Guía</th>
-                                <th>Contenedor</th>
-                                <th>Sello</th>
-                                <th>Exportador</th>
-                                <th>Agencia</th>
-                                <th>Pallets</th>
-                                <th>Nave</th>
-                                <th>Línea</th>
-                                <th>POL</th>
-                                <th>POD</th>
-                                <th>Entrada</th>
-                                <th>Salida</th>
-                                <th>Estadía</th>
-                                <th>Digitado Por</th>
-                            </tr>
-                        </thead>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Estado</th>
+                            <th>Origen</th>
+                            <th>Patente</th>
+                            <th>Guía</th>
+                            <th>Contenedor</th>
+                            <th>Sello</th>
+                            <th>Exportador</th>
+                            <th>Agencia</th>
+                            <th>Pallets</th>
+                            <th>Nave</th>
+                            <th>Línea</th>
+                            <th>POL</th>
+                            <th>POD</th>
+                            <th>Entrada</th>
+                            <th>Salida</th>
+                            <th>Estadía</th>
+                            <th>Digitado Por</th>
+                        </tr>
+                    </thead>
 
-                        <tbody>
-                            <?php if ($list->length()): ?>
-                                <?php $totalPallets = $totalCamiones = 0;?>
-                                <?php foreach ($list->getCollection() as $data): ?>
-                                    <?php
-                                    $stayTime = 'No disponible';
-                                    $vessel = $ship->getVesselName($data['ship_id']);
-                                    $shipLine = $ship->getShipLineName($data['ship_line']);
-                                    $polName = $port->getPortName($data['pol']);
-                                    $podName = $port->getPortName($data['pod']);
+                    <tbody>
+                        <?php if ($list->length()): ?>
+                            <?php $totalPallets = $totalCamiones = 0;?>
+                            <?php foreach ($list->getCollection() as $data): ?>
+                                <?php
+                                $stayTime = 'No disponible';
+                                $vessel = $ship->getVesselName($data['ship_id']);
+                                $shipLine = $ship->getShipLineName($data['ship_line']);
+                                $polName = $port->getPortName($data['pol']);
+                                $podName = $port->getPortName($data['pod']);
 
-                                    $originText = ((int) $data['origin'] === 1) ? 'Contenedor' : 'Pallets';
-                                    $arrival = formatDate($data[$this->arrivaldate]);
-                                    $departure = $data[$this->departuredate] ? formatDate($data[$this->departuredate]) : 'Sin hora de salida';
+                                $originText = ((int) $data['origin'] === 1) ? 'Contenedor' : 'Pallets';
+                                $arrival = formatDate($data[$this->arrivaldate]);
+                                $departure = $data[$this->departuredate] ? formatDate($data[$this->departuredate]) : 'Sin hora de salida';
 
-                                    if (!empty($data[$this->arrivaldate]) && $data[$this->arrivaldate] !== '0000-00-00 00:00:00' && !empty($data[$this->departuredate]) && $data[$this->departuredate] !== null) {
-                                        $arrivalDate = new DateTime($data[$this->arrivaldate]);
-                                        $departureDate = new DateTime($data[$this->departuredate]);
+                                if (!empty($data[$this->arrivaldate]) && $data[$this->arrivaldate] !== '0000-00-00 00:00:00' && !empty($data[$this->departuredate]) && $data[$this->departuredate] !== null) {
+                                    $arrivalDate = new DateTime($data[$this->arrivaldate]);
+                                    $departureDate = new DateTime($data[$this->departuredate]);
 
-                                        $interval = $arrivalDate->diff($departureDate);
+                                    $interval = $arrivalDate->diff($departureDate);
 
-                                        $days = $interval->days;
-                                        $hours = $interval->h;
-                                        $minutes = $interval->i;
+                                    $days = $interval->days;
+                                    $hours = $interval->h;
+                                    $minutes = $interval->i;
 
-                                        $stayTime = "{$days}d {$hours}h {$minutes}m";
-                                    }
+                                    $stayTime = "{$days}d {$hours}h {$minutes}m";
+                                }
 
-                                    $status = ($data[$this->arrivaldate] && ! $data[$this->departuredate]) ? 'Ingreso' : 'Egreso';
+                                $status = ($data[$this->arrivaldate] && ! $data[$this->departuredate]) ? 'Ingreso' : 'Egreso';
 
-                                    $totalPallets += (int) $data[$this->pallets];
-                                    $totalCamiones++;
-                                    ?>
+                                $totalPallets += (int) $data[$this->pallets];
+                                $totalCamiones++;
+                                ?>
 
-                                    <tr>
-                                        <td><?= $data[$this->countervessel] ?></td>
-                                        <td><?= $status ?></td>
-                                        <td><?= $originText ?></td>
-                                        <td><?= formatCarPlate($data[$this->carplate]) ?></td>
-                                        <td><?= $data[$this->guide] ?></td>
-                                        <td><?= $data[$this->container] ?></td>
-                                        <td><?= $data[$this->seal]?></td>
-                                        <td><?= $data[$this->exporter] ?></td>
-                                        <td><?= $data[$this->agency] ?></td>
-                                        <td><?= $data[$this->pallets]?></td>
-                                        <td><?= $vessel ?></td>
-                                        <td><?= $shipLine ?></td>
-                                        <td><?= $polName ?></td>
-                                        <td><?= $podName ?></td>
-                                        <td><?= $arrival ?></td>
-                                        <td><?= $departure ?></td>
-                                        <td><?= $stayTime ?></td>
-                                        <td><?= $this->findByUser($data[$this->createdby]) ?></td>
-                                    </tr>
-                                <?php endforeach; ?>
-
-                                <tr class="totales">
-                                    <td colspan="9" class='text-right'>Totales: </td>
-                                    <td><?= $totalPallets ?></td>
-                                    <td colspan="8">Camiones: <?= $totalCamiones ?></td>
-                                </tr>
-                            <?php else: ?>
                                 <tr>
-                                    <td colspan="18" style="text-align:center;">
-                                        Sin resultados
-                                    </td>
+                                    <td><?= $data[$this->countervessel] ?></td>
+                                    <td><?= $status ?></td>
+                                    <td><?= $originText ?></td>
+                                    <td><?= formatCarPlate($data[$this->carplate]) ?></td>
+                                    <td><?= $data[$this->guide] ?></td>
+                                    <td><?= $data[$this->container] ?></td>
+                                    <td><?= $data[$this->seal]?></td>
+                                    <td><?= $data[$this->exporter] ?></td>
+                                    <td><?= $data[$this->agency] ?></td>
+                                    <td><?= $data[$this->pallets]?></td>
+                                    <td><?= $vessel ?></td>
+                                    <td><?= $shipLine ?></td>
+                                    <td><?= $polName ?></td>
+                                    <td><?= $podName ?></td>
+                                    <td><?= $arrival ?></td>
+                                    <td><?= $departure ?></td>
+                                    <td><?= $stayTime ?></td>
+                                    <td><?= $this->findByUser($data[$this->createdby]) ?></td>
                                 </tr>
-                            <?php endif; ?>
-                        </tbody>
-                    </table>
+                            <?php endforeach; ?>
 
-                    <div class="signature">
-                        <img src="../images/timbre-fygroup-bg-removed.png" alt="Firma" class="signature-logo">
+                            <tr class="totales">
+                                <td colspan="9" class='text-right'>Totales: </td>
+                                <td><?= $totalPallets ?></td>
+                                <td colspan="8">Camiones: <?= $totalCamiones ?></td>
+                            </tr>
+                        <?php else: ?>
+                            <tr>
+                                <td colspan="18" style="text-align:center;">
+                                    Sin resultados
+                                </td>
+                            </tr>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
 
-                        <div class="signature-text">
-                            <div style="margin: 1px auto; width: 70px; border-top: 1px solid #000;"></div>
-                            <b><em>Firma</em></b>
-                        </div>
+                <div class="signature">
+                    <img src="../images/timbre-fygroup-bg-removed.png" alt="Firma" class="signature-logo">
+
+                    <div class="signature-text">
+                        <div style="margin: 1px auto; width: 70px; border-top: 1px solid #000;"></div>
+                        <b><em>Firma</em></b>
                     </div>
+                </div>
 
-                    <div class="footer">
-                        <b><em>Generado por <?= $usuario ?> - <?= date('d/m/Y H:i') ?></em></b>
-                    </div>
-                </body>
-            </html>
+                <div class="footer">
+                    <b><em>Generado por <?= $usuario ?> - <?= date('d/m/Y H:i') ?></em></b>
+                </div>
+            </body>
+        </html>
         <?php
         $html = ob_get_clean();
 
@@ -2834,21 +2836,25 @@ class outerPort extends iQuery
 
             ob_start();
             ?>
-                <div class='card shadow mb-4'>
-                    <div class='table-responsive' style='width:100%; max-height:500px; overflow:auto; border:1px solid #dee2e6; border-radius:12px;'>
-                        <table id='shiftsTable' class='table'style='min-width:1300px; white-space:nowrap; border-collapse:separate; border-spacing:0;'>
-                            <thead style='position:sticky; top:0; z-index:1;'>
-                                <tr>
-                                    <th>Temporada</th>
-                                    <th>Total Camiones</th>
-                                    <th>Total Pallets</th>
-                                    <th>Total Contenedores</th>
-                                </tr>
-                            </thead>
-                            <tbody><?= $rows ?></tbody>
-                        </table>
-                    </div>
+            <div class="card-header py-3">
+                <h1 class="h3 mb-1 text-gray-800">DEsgloce de Temporada</h1>
+            </div>
+
+            <div class='card shadow mb-4'>
+                <div class='table-responsive' style='width:100%; max-height:500px; overflow:auto; border:1px solid #dee2e6; border-radius:12px;'>
+                    <table id='shiftsTable' class='table' style='min-width:1300px; white-space:nowrap; border-collapse:separate; border-spacing:0;'>
+                        <thead style='position:sticky; top:0; z-index:1;'>
+                            <tr>
+                                <th>Temporada</th>
+                                <th>Total Camiones</th>
+                                <th>Total Pallets</th>
+                                <th>Total Contenedores</th>
+                            </tr>
+                        </thead>
+                        <tbody><?= $rows ?></tbody>
+                    </table>
                 </div>
+            </div>
             <?php
             $html = ob_get_clean();
 
@@ -2918,25 +2924,228 @@ class outerPort extends iQuery
 
         ob_start();
         ?>
-            <div class='card shadow mb-4'>
+        <div class="card-header py-3">
+            <h1 class="h3 mb-1 text-gray-800">Desgloce por Temporada</h1>
+        </div>
+
+        <div class='card shadow mb-4'>
+            <div class='table-responsive' style='width:100%; max-height:500px; overflow:auto; border:1px solid #dee2e6; border-radius:12px;'>
+                <table id='shiftsTable' class='table' style='min-width:1300px; white-space:nowrap; border-collapse:separate; border-spacing:0;'>
+                    <thead style='position:sticky; top:0; z-index:1;'>
+                        <tr>
+                            <th>Temporada</th>
+                            <th>Total Camiones</th>
+                            <th>Total Pallets</th>
+                            <th>Total Contenedores</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?= $rows ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <?php
+
+        $html = ob_get_clean();
+
+        return $html;
+    }
+
+    public function trucksPerWeek($inicio, $fin, $season)
+    {
+        $seasonClausule = '';
+
+        if ($season == 'citrus') {
+            $seasonClausule = 'AND origin = 1';
+        }
+
+        /* Reporte de camiones por semana */
+        $sql = "
+            SELECT
+                YEARWEEK(arrival_date, 1) AS semana,
+
+                DATE_SUB(
+                    DATE(arrival_date),
+                    INTERVAL WEEKDAY(arrival_date) DAY
+                ) AS fecha_inicio,
+
+                DATE_ADD(
+                    DATE(arrival_date),
+                    INTERVAL (6 - WEEKDAY(arrival_date)) DAY
+                ) AS fecha_fin,
+
+                COUNT($this->id) AS total_camiones,
+                SUM($this->pallets) AS total_pallets,
+
+                SUM(
+                    CASE
+                        WHEN $this->container IS NOT NULL
+                            AND $this->container <> 'N/A'
+                        THEN 1
+                        ELSE 0
+                    END
+                ) AS total_contenedores
+
+            FROM $this->table
+            WHERE arrival_date BETWEEN :inicio AND :fin
+            $seasonClausule
+
+            GROUP BY YEARWEEK(arrival_date, 1)
+            ORDER BY semana ASC
+        ";
+
+        $list = parent::findAllStatic($sql, ['inicio' => $inicio, 'fin' => $fin]);
+        if ($list->length()) {
+            $rows = '';
+
+            foreach ($list->getCollection() as $item) {
+                $semana = (int) substr((string) $item['semana'], 4, 2);
+                $año = (int) substr((string) $item['semana'], 0, 4);
+
+                $fechaInicio = date('d/m/Y', strtotime($item['fecha_inicio']));
+                $fechaFin = date('d/m/Y', strtotime($item['fecha_fin']));
+
+                $totalCamiones = number_format((int) $item['total_camiones'], 0, ',', '.');
+                $totalPallets = number_format((int) $item['total_pallets'], 0, ',', '.');
+                $totalContenedores = number_format((int) $item['total_contenedores'], 0, ',', '.');
+
+                $rows .= "
+                    <tr>
+                        <td>Semana {$semana} / {$año}</td>
+                        <td>{$fechaInicio} - {$fechaFin}</td>
+                        <td>{$totalCamiones}</td>
+                        <td>{$totalPallets}</td>
+                        <td>{$totalContenedores}</td>
+                    </tr>
+                ";
+            }
+
+            ob_start();
+            ?>
+            <div class="card-header py-3">
+                <h1 class="h3 mb-1 text-gray-800">Desgloce de Semana</h1>
+            </div>
+
+            <div class="card shadow mb-4">
                 <div class='table-responsive' style='width:100%; max-height:500px; overflow:auto; border:1px solid #dee2e6; border-radius:12px;'>
-                    <table id='shiftsTable' class='table' style='min-width:1300px; white-space:nowrap; border-collapse:separate; border-spacing:0;'>
+                    <table class='table' style='min-width:1300px; white-space:nowrap; border-collapse:separate; border-spacing:0;'>
                         <thead style='position:sticky; top:0; z-index:1;'>
                             <tr>
-                                <th>Temporada</th>
+                                <th>Semana</th>
+                                <th>Período</th>
                                 <th>Total Camiones</th>
                                 <th>Total Pallets</th>
                                 <th>Total Contenedores</th>
                             </tr>
                         </thead>
-                        <tbody> <?= $rows ?></tbody>
+                        <tbody>
+                            <?= $rows ?>
+                        </tbody>
                     </table>
                 </div>
             </div>
-        <?php
-        $html = ob_get_clean();
+            <?php
 
-        return $html;
+            $html = ob_get_clean();
+
+            return $html;
+        } else {
+            return null;
+        }
+    }
+
+    public function trucksPerWeekAll()
+    {
+        $sql = "
+            SELECT
+                YEARWEEK(arrival_date, 1) AS semana,
+
+                DATE_SUB(
+                    DATE(arrival_date),
+                    INTERVAL WEEKDAY(arrival_date) DAY
+                ) AS fecha_inicio,
+
+                DATE_ADD(
+                    DATE(arrival_date),
+                    INTERVAL (6 - WEEKDAY(arrival_date)) DAY
+                ) AS fecha_fin,
+
+                COUNT($this->id) AS total_camiones,
+
+                SUM($this->pallets) AS total_pallets,
+
+                SUM(
+                    CASE
+                        WHEN $this->container IS NOT NULL
+                            AND $this->container <> 'N/A'
+                        THEN 1
+                        ELSE 0
+                    END
+                ) AS total_contenedores
+            FROM $this->table
+            GROUP BY YEARWEEK(arrival_date, 1)
+            ORDER BY semana ASC
+        ";
+
+        $list = parent::findAllStatic($sql);
+        if ($list->length()) {
+            $rows = '';
+
+            foreach ($list->getCollection() as $item) {
+                $semana = (int) substr((string) $item['semana'], 4, 2);
+                $año = (int) substr((string) $item['semana'], 0, 4);
+
+                $fechaInicio = date('d/m/Y', strtotime($item['fecha_inicio']));
+                $fechaFin = date('d/m/Y', strtotime($item['fecha_fin']));
+
+                $totalCamiones = number_format((int) $item['total_camiones'], 0, ',', '.');
+                $totalPallets = number_format((int) $item['total_pallets'], 0, ',', '.');
+                $totalContenedores = number_format((int) $item['total_contenedores'], 0, ',', '.');
+
+                $rows .= "
+                    <tr>
+                        <td>Semana {$semana} / {$año}</td>
+                        <td>{$fechaInicio} - {$fechaFin}</td>
+                        <td>{$totalCamiones}</td>
+                        <td>{$totalPallets}</td>
+                        <td>{$totalContenedores}</td>
+                    </tr>
+                ";
+            }
+
+            ob_start();
+            ?>
+            <div class="card-header py-3">
+                <h1 class="h3 mb-1 text-gray-800">Desgloce por Semana</h1>
+            </div>
+
+            <div class="card shadow mb-4">
+                <div class='table-responsive' style='width:100%; max-height:500px; overflow:auto; border:1px solid #dee2e6; border-radius:12px;'>
+                    <table class='table' style='min-width:1300px; white-space:nowrap; border-collapse:separate; border-spacing:0;'>
+                        <thead style='position:sticky; top:0; z-index:1;'>
+                            <tr>
+                                <th>Semana</th>
+                                <th>Período</th>
+                                <th>Total Camiones</th>
+                                <th>Total Pallets</th>
+                                <th>Total Contenedores</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?= $rows ?>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <?php
+
+            $html = ob_get_clean();
+
+            return $html;
+        } else {
+            return null;
+        }
     }
 
     public function seasonsReportExcel($inicio, $fin, $season, $label)
@@ -2948,22 +3157,22 @@ class outerPort extends iQuery
         }
 
         $sql = "
-        SELECT
-            COUNT($this->id) AS total_camiones,
-            COALESCE(SUM($this->pallets), 0) AS total_pallets,
-            SUM(
-                CASE
-                    WHEN $this->container IS NOT NULL
-                        AND TRIM($this->container) <> ''
-                        AND $this->container <> 'N/A'
-                    THEN 1
-                    ELSE 0
-                END
-            ) AS total_contenedores
-        FROM $this->table
-        WHERE arrival_date BETWEEN :inicio AND :fin
-        $seasonClause
-    ";
+            SELECT
+                COUNT($this->id) AS total_camiones,
+                COALESCE(SUM($this->pallets), 0) AS total_pallets,
+                SUM(
+                    CASE
+                        WHEN $this->container IS NOT NULL
+                            AND TRIM($this->container) <> ''
+                            AND $this->container <> 'N/A'
+                        THEN 1
+                        ELSE 0
+                    END
+                ) AS total_contenedores
+            FROM $this->table
+            WHERE arrival_date BETWEEN :inicio AND :fin
+            $seasonClause
+        ";
 
         $list = parent::getFirstMember($sql, [
             'inicio' => $inicio,
@@ -3101,6 +3310,245 @@ class outerPort extends iQuery
         exit;
     }
 
+    /**
+     * Genera Excel de camiones por semana.
+     *
+     * @return void
+     */
+    private function exportTrucksPerWeekExcel(array $data, string $filename)
+    {
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+        $sheet->setTitle('Camiones por semana');
+
+        // Título
+        $sheet->setCellValue('A1', 'REPORTE DE CAMIONES POR SEMANA');
+        $sheet->mergeCells('A1:E1');
+
+        $sheet->getStyle('A1:E1')->applyFromArray([
+            'font' => [
+                'bold' => true,
+                'size' => 16,
+                'color' => ['rgb' => 'FFFFFF'],
+            ],
+            'fill' => [
+                'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
+                'startColor' => ['rgb' => '003152'],
+            ],
+            'alignment' => [
+                'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+                'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+            ],
+        ]);
+
+        $sheet->getRowDimension(1)->setRowHeight(30);
+
+        // Encabezados
+        $headers = [
+            'Semana',
+            'Período',
+            'Total Camiones',
+            'Total Pallets',
+            'Total Contenedores',
+        ];
+
+        $sheet->fromArray($headers, null, 'A3');
+
+        $sheet->getStyle('A3:E3')->applyFromArray([
+            'font' => [
+                'bold' => true,
+                'color' => ['rgb' => 'FFFFFF'],
+            ],
+            'fill' => [
+                'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
+                'startColor' => ['rgb' => '168DE2'],
+            ],
+            'alignment' => [
+                'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+            ],
+        ]);
+
+        $row = 4;
+
+        $totalCamiones = 0;
+        $totalPallets = 0;
+        $totalContenedores = 0;
+
+        foreach ($data as $item) {
+            $semana = (int) substr((string) $item['semana'], 4, 2);
+            $anio = (int) substr((string) $item['semana'], 0, 4);
+
+            $camiones = (int) $item['total_camiones'];
+            $pallets = (int) $item['total_pallets'];
+            $contenedores = (int) $item['total_contenedores'];
+
+            $fechaInicio = date('d/m/Y', strtotime($item['fecha_inicio']));
+            $fechaFin = date('d/m/Y', strtotime($item['fecha_fin']));
+
+            $sheet->setCellValue("A{$row}", "Semana {$semana} / {$anio}");
+            $sheet->setCellValue("B{$row}", "{$fechaInicio} - {$fechaFin}");
+            $sheet->setCellValue("C{$row}", $camiones);
+            $sheet->setCellValue("D{$row}", $pallets);
+            $sheet->setCellValue("E{$row}", $contenedores);
+
+            $totalCamiones += $camiones;
+            $totalPallets += $pallets;
+            $totalContenedores += $contenedores;
+
+            $row++;
+        }
+
+        // Totales
+        $sheet->setCellValue("A{$row}", 'TOTAL GENERAL');
+        $sheet->mergeCells("A{$row}:B{$row}");
+
+        $sheet->setCellValue("C{$row}", $totalCamiones);
+        $sheet->setCellValue("D{$row}", $totalPallets);
+        $sheet->setCellValue("E{$row}", $totalContenedores);
+
+        $sheet->getStyle("A{$row}:E{$row}")->applyFromArray([
+            'font' => ['bold' => true],
+            'fill' => [
+                'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
+                'startColor' => ['rgb' => 'E5EDF4'],
+            ],
+        ]);
+
+        // Formato de números
+        $sheet->getStyle("C4:E{$row}")
+            ->getNumberFormat()
+            ->setFormatCode('#,##0');
+
+        // Bordes
+        $sheet->getStyle("A3:E{$row}")->applyFromArray([
+            'borders' => [
+                'allBorders' => [
+                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                    'color' => ['rgb' => 'D9E2EC'],
+                ],
+            ],
+        ]);
+
+        // Ancho automático
+        foreach (range('A', 'E') as $column) {
+            $sheet->getColumnDimension($column)->setAutoSize(true);
+        }
+
+        // Filtros
+        if ($row > 4) {
+            $sheet->setAutoFilter('A3:E' . ($row - 1));
+        }
+
+        $sheet->freezePane('A4');
+
+        // Descargar
+        if (ob_get_length()) {
+            ob_end_clean();
+        }
+
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header('Content-Disposition: attachment;filename="' . $filename . '.xlsx"');
+        header('Cache-Control: max-age=0');
+
+        $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);
+        $writer->save('php://output');
+
+        $spreadsheet->disconnectWorksheets();
+        exit;
+    }
+
+    public function trucksPerWeekExcelAll()
+    {
+        $sql = "
+            SELECT
+                YEARWEEK(arrival_date, 1) AS semana,
+                DATE_SUB(
+                    DATE(arrival_date),
+                    INTERVAL WEEKDAY(arrival_date) DAY
+                ) AS fecha_inicio,
+
+                DATE_ADD(
+                    DATE(arrival_date),
+                    INTERVAL (6 - WEEKDAY(arrival_date)) DAY
+                ) AS fecha_fin,
+
+                COUNT($this->id) AS total_camiones,
+                COALESCE(SUM($this->pallets), 0) AS total_pallets,
+
+                SUM(
+                    CASE
+                        WHEN $this->container IS NOT NULL
+                        AND $this->container <> 'N/A'
+                        THEN 1 ELSE 0
+                    END
+                ) AS total_contenedores
+
+            FROM $this->table
+            WHERE arrival_date IS NOT NULL
+            GROUP BY YEARWEEK(arrival_date, 1)
+            ORDER BY semana ASC
+        ";
+
+        $list = parent::findAllStatic($sql);
+
+        if (!$list->length()) {
+            return null;
+        }
+
+        $this->exportTrucksPerWeekExcel(iterator_to_array($list->getCollection()), 'Reporte_Camiones_por_semana_todas_las_temporadas');
+    }
+
+    public function trucksPerWeekExcel($inicio, $fin, $season)
+    {
+        $seasonClausule = '';
+
+        if ($season === 'citrus') {
+            $seasonClausule = 'AND origin = 1';
+        }
+
+        $sql = "
+            SELECT
+                YEARWEEK(arrival_date, 1) AS semana,
+
+                DATE_SUB(
+                    DATE(arrival_date),
+                    INTERVAL WEEKDAY(arrival_date) DAY
+                ) AS fecha_inicio,
+
+                DATE_ADD(
+                    DATE(arrival_date),
+                    INTERVAL (6 - WEEKDAY(arrival_date)) DAY
+                ) AS fecha_fin,
+
+                COUNT($this->id) AS total_camiones,
+                COALESCE(SUM($this->pallets), 0) AS total_pallets,
+
+                SUM(
+                    CASE
+                        WHEN $this->container IS NOT NULL
+                        AND $this->container <> 'N/A'
+                        THEN 1 ELSE 0
+                    END
+                ) AS total_contenedores
+
+            FROM $this->table
+            WHERE arrival_date BETWEEN :inicio AND :fin
+            $seasonClausule
+            GROUP BY YEARWEEK(arrival_date, 1)
+            ORDER BY semana ASC
+        ";
+
+        $list = parent::findAllStatic($sql, ['inicio' => $inicio, 'fin' => $fin]);
+
+        if (!$list->length()) {
+            return null;
+        }
+
+        $filename = 'Reporte_Camiones_Semana_' . $season;
+
+        $this->exportTrucksPerWeekExcel(iterator_to_array($list->getCollection()), $filename);
+    }
+
     public function layoutAntepuerto()
     {
         $result = [];
@@ -3114,13 +3562,13 @@ class outerPort extends iQuery
                     ON sh.ship_line = sl.line_id
                 WHERE sh.finished = 0
                 AND p.departure_date IS NULL
-                ORDER BY p.counter_vessel ASC, p.vessel_id ASC";
+                ORDER BY p.counter_vessel ASC, p.vessel_id ASC
+        ";
 
         $list = parent::findAllStatic($sql);
 
         if ($list->length()) {
             foreach ($list->getCollection() as $data) {
-
                 $arrival = $data[$this->arrivaldate];
                 $origin = (int) $data[$this->origin];
 
@@ -3161,9 +3609,7 @@ class outerPort extends iQuery
                 // Agregar registro si sigue dentro del antepuerto
                 if ($data[$this->departuredate] === null) {
                     $result[] = [
-                        'carplate' => formatCarPlate(
-                            $data[$this->carplate]
-                        ),
+                        'carplate' => formatCarPlate($data[$this->carplate]),
                         'container' => $data[$this->container],
                         'exporter' => $data[$this->exporter],
                         'ship' => $data['vessel_name'],
@@ -3172,7 +3618,7 @@ class outerPort extends iQuery
                         'guide' => $data[$this->guide],
                         'status' => $status,
                         'origin' => $origin,
-                        'totalhours' => $totalHours
+                        'totalhours' => $totalHours,
                     ];
                 }
             }
@@ -3180,6 +3626,5 @@ class outerPort extends iQuery
 
         return $result;
     }
-
 
 }

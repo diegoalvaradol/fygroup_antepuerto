@@ -66,7 +66,7 @@ http_response_code(403);
                         </p>
 
                         <div class="alert alert-warning mt-4 mb-4">
-                            <i class="fas fa-clock mr-2"></i>
+                            <i class="fas fa-clock"></i>
                             Serás redirigido automáticamente en
                             <strong id="countdown"><?= $seconds ?></strong> segundos
                         </div>
@@ -117,7 +117,7 @@ http_response_code(403);
 
                         <div class="mt-3">
                             <a href="<?= htmlspecialchars($redirect_url, ENT_QUOTES, 'UTF-8') ?>" class="btn btn-fy btn-lg">
-                                <i class="fas fa-home mr-2"></i>
+                                <i class="fas fa-home"></i>
                                 Ir Ahora
                             </a>
                         </div>

@@ -59,7 +59,7 @@ $period = getPeriodInfo($status['closed_start'], $status['closed_end']);
                         </p>
 
                         <div class="alert alert-primary mt-4 mb-4">
-                            <i class="fas fa-clock mr-2"></i>
+                            <i class="fas fa-clock"></i>
 
                             Tiempo programado de cierre:
 
@@ -110,7 +110,7 @@ $period = getPeriodInfo($status['closed_start'], $status['closed_end']);
                         <div class="maintenance-progress mt-4">
                             <div class="d-flex justify-content-between align-items-center mb-2">
                                 <span class="text-muted">
-                                    <i class="fas fa-lock mr-2"></i>
+                                    <i class="fas fa-lock"></i>
                                     Cierre temporal programado
                                 </span>
                             </div>
@@ -222,13 +222,13 @@ $period = getPeriodInfo($status['closed_start'], $status['closed_end']);
                         <!-- Soporte -->
                         <div class="mt-3">
                             <a href="https://wa.me/56923816700?text=Hola%20necesito%20ayuda" target="_blank" class="btn btn-outline-success btn-lg">
-                                <i class="fab fa-whatsapp mr-2"></i>Contactar Soporte
+                                <i class="fab fa-whatsapp"></i>Contactar Soporte
                             </a>
                         </div>
 
                         <div class="mt-3">
                             <button type="button" class="btn btn-fy btn-lg" onclick="location.reload();">
-                                <i class="fas fa-sync-alt mr-2"></i>Verificar disponibilidad
+                                <i class="fas fa-sync-alt"></i>Verificar disponibilidad
                             </button>
                         </div>
                     </div>

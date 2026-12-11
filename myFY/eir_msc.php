@@ -90,7 +90,7 @@ if (!$admin) {
 
                                 <div class="card-body" style="align-self:anchor-center;">
                                     <button type="button" class="btn btn-lg" style="background-color: #eed484; color: black;" onclick="window.open('https://portal.medlogchile.cl/#/auth/buscar-eir', '_blank')">
-                                        <i class="fas fa-fw fa-ship mr-2"></i>EIR Medlog
+                                        <i class="fas fa-fw fa-ship"></i>EIR Medlog
                                     </button>
                                 </div>
                             </div>

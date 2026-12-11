@@ -70,7 +70,7 @@ if (!$dev) {
 
             <div class="card shadow mx-auto" style="max-width: 600px;">
                 <div class="card-header bg-primary text-white">
-                    <h6 class="mb-0"><i class="fas fa-upload mr-2"></i>Subir archivo</h6>
+                    <h6 class="mb-0"><i class="fas fa-upload"></i>Subir archivo</h6>
                 </div>
 
                 <div class="card-body">
@@ -87,7 +87,7 @@ if (!$dev) {
 
                         <div class="text-center">
                             <button type="button" onclick="uploadFile()" class="btn btn-primary w-100">
-                                <i class="fas fa-cloud-upload-alt mr-2"></i>Subir Archivo
+                                <i class="fas fa-cloud-upload-alt"></i>Subir Archivo
                             </button>
                         </div>
                     </form>
@@ -96,7 +96,7 @@ if (!$dev) {
 
             <div class="card shadow mt-4 mx-auto" style="max-width: 600px;">
                 <div class="card-header bg-secondary text-white">
-                    <h6 class="mb-0"><i class="fas fa-folder-open mr-2"></i>Archivos cargados</h6>
+                    <h6 class="mb-0"><i class="fas fa-folder-open"></i>Archivos cargados</h6>
                 </div>
 
                 <div class="card-body">
@@ -128,7 +128,7 @@ if (!$dev) {
 
             <div class="text-center mt-4">
                 <a href="dashboard.php" class="btn btn-sm btn-primary">
-                    <i class="fas fa-arrow-left mr-2"></i>Volver al Inicio
+                    <i class="fas fa-arrow-left"></i>Volver al Inicio
                 </a>
             </div>
         </div>

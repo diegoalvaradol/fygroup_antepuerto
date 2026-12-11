@@ -158,7 +158,8 @@ class menu extends iQuery
                 'icon' => 'fa-users',
                 'id' => 'collapsePersonas',
                 'items' => [
-                    ['label' => 'Contratos', 'link' => generateSecureLink('contracts')],
+                    ['label' => 'Contratos', 'link' => generateSecureLink('enter_contract')],
+                    ['label' => 'Lista Contratos', 'link' => generateSecureLink('list_contract')],
                     ['label' => 'Usuarios', 'link' => generateSecureLink('enter_user')],
                 ],
             ],
@@ -340,7 +341,7 @@ class menu extends iQuery
                 <div class="container-fluid d-flex align-items-center justify-content-between">
                     <!-- Reloj -->
                     <div class="clock-box">
-                        <i class="fas fa-clock mr-2"></i>
+                        <i class="fas fa-clock"></i>
                         <span id="relojFecha"></span>
                     </div>
 
@@ -383,26 +384,26 @@ class menu extends iQuery
                                 </div>
 
                                 <a class="dropdown-item text-primary" href="#" data-toggle="modal" data-target="#userModal">
-                                    <i class="fas fa-user mr-2"></i>
+                                    <i class="fas fa-user"></i>
                                     Perfil
                                 </a>
 
                                 <?php if ($admin): ?>
                                     <a class="dropdown-item text-primary" href="#" data-toggle="modal" data-target="#goalModal">
-                                        <i class="fas fa-cogs mr-2"></i>
+                                        <i class="fas fa-cogs"></i>
                                         Ajustar Capacidad
                                     </a>
                                 <?php endif; ?>
 
                                 <a class="dropdown-item text-primary" href="#" data-toggle="modal" data-target="#licenseModal">
-                                    <i class="fas fa-copyright mr-2"></i>
+                                    <i class="fas fa-copyright"></i>
                                     Licencia
                                 </a>
 
                                 <div class="dropdown-divider"></div>
 
                                 <a class="dropdown-item text-danger" href="#" data-toggle="modal" data-target="#logoutModal">
-                                    <i class="fas fa-sign-out-alt mr-2"></i>
+                                    <i class="fas fa-sign-out-alt"></i>
                                     Cerrar Sesión
                                 </a>
                             </div>
@@ -516,7 +517,7 @@ class menu extends iQuery
 
                     <!-- Reloj -->
                     <div class="clock-box">
-                        <i class="fas fa-clock mr-2"></i>
+                        <i class="fas fa-clock"></i>
                         <span id="relojFecha"></span>
 
                         <div class="mx-3 d-none d-md-block"
@@ -571,7 +572,7 @@ class menu extends iQuery
                                 </div>
 
                                 <a class="dropdown-item text-danger" href="#" data-toggle="modal" data-target="#logoutModal">
-                                    <i class="fas fa-sign-out-alt mr-2"></i>
+                                    <i class="fas fa-sign-out-alt"></i>
                                     Cerrar Sesión
                                 </a>
                             </div>

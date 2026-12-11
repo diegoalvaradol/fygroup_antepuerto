@@ -108,7 +108,7 @@ class get
      *
      * @return Object
      */
-    public static function arraySeasons($contracts)
+    public static function arraySeasons()
     {
         $arraySeasons = [
             [
@@ -137,16 +137,25 @@ class get
             ],
         ];
 
-        if ($contracts) {
-            $arraySeasons = [
-                [
-                    'label' => 'Temporada 26/27',
-                    'season' => 'summer 26/27',
-                ],
-            ];
-        }
-
         return $arraySeasons;
+    }
+
+    /**
+     * Method arraySeasonsContract //Array de temporadas para contratos
+     *
+     * @return Object
+     */
+    public static function arraySeasonsContract()
+    {
+
+        $arraySeasonsContract = [
+            [
+                'label' => 'Temporada 26-27',
+                'season' => 'summer 26-27',
+            ],
+        ];
+
+        return $arraySeasonsContract;
     }
 
     /**
@@ -641,7 +650,7 @@ class get
     {
         $arrayPositions = [
           'Operador' => 'Operador',
-          'Antepuerto' => 'Antepuerto',
+          'Operador Terminal Extraportuario' => 'Operador Terminal Extraportuario',
         ];
 
         return $arrayPositions;

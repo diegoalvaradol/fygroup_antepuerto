@@ -149,7 +149,7 @@ $modals = new Modals($infoCfg, $arrayDivision, $releasedTime, $updateTime);
                                     </div>
 
                                     <button id="loadBtn" type="button" class="btn btn-primary btn-sm btn-user" onclick="saveVesselTransfer()">
-                                        <span id="loadBtnText"><i class="fas fa-check-circle mr-2"></i>Realizar Roleo</span>
+                                        <span id="loadBtnText"><i class="fas fa-check-circle"></i>Realizar Roleo</span>
                                         <span id="loadBtnSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
                                     </button>
                                     <button type="reset" class='btn btn-warning btn-sm btn-user' onclick='location.href=window.location.href'><i class='fas fa-eraser'></i>Limpiar</button>

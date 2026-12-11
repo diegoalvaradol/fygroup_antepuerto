@@ -23,9 +23,9 @@ $modals = new Modals($infoCfg, $arrayDivision, $releasedTime, $updateTime);
    ESTADO DEL ANTEPUERTO
    ============================================= */
 /* 1. Ocupación */
-$percentUsage = $port->getPercentUsage($infoCfg['goals'],$admin);
+$percentUsage = $port->getPercentUsage($infoCfg['goals'], $admin);
 $trucksInAntepuerto = $port->getTotalTrucksInAnpuerto($admin);
-$progressWidth = max(0,min(100, (float) $percentUsage));
+$progressWidth = max(0, min(100, (float) $percentUsage));
 
 /* 2. Capacidad disponible */
 $capacity = $port->availableCapacity();
@@ -106,7 +106,7 @@ $lastSentTrucks = $port->getLastSentTrucks();
                         <!-- SECCIÓN 1: ESTADO DEL ANTEPUERTO -->
                         <div class="col-12 mb-3">
                             <h6 class="font-weight-bold text-primary mb-0">
-                                <i class="fas fa-gauge-high mr-2"></i>
+                                <i class="fas fa-gauge-high"></i>
                                 Estado del antepuerto
                             </h6>
                             <hr class="mt-2 mb-0">
@@ -258,7 +258,7 @@ $lastSentTrucks = $port->getLastSentTrucks();
                         <!-- SECCIÓN 2: MOVIMIENTO Y PRODUCTIVIDAD -->
                         <div class="col-12 mb-3 mt-2">
                             <h6 class="font-weight-bold text-primary mb-0">
-                                <i class="fas fa-chart-line mr-2"></i>
+                                <i class="fas fa-chart-line"></i>
                                 Movimiento y productividad
                             </h6>
                             <hr class="mt-2 mb-0">
@@ -421,7 +421,7 @@ $lastSentTrucks = $port->getLastSentTrucks();
                                                         'Atención',
                                                         'No hay datos disponibles para las fechas seleccionadas. Por favor, ajusta el rango e intenta nuevamente.'
                                                     );
-                                                    ?>
+                            ?>
                                                 </div>
 
                                                 <canvas id="graficoCamiones"></canvas>
@@ -456,7 +456,7 @@ $lastSentTrucks = $port->getLastSentTrucks();
             <div class="modal-content border-0 shadow">
                 <div class="modal-header modal-color text-white py-2 px-3">
                     <h6 class="modal-title font-weight-bold mb-0"id="exampleModalLabel">
-                        <i class="fas fa-info-circle mr-2"></i> Ocupación en Antepuerto
+                        <i class="fas fa-info-circle"></i> Ocupación en Antepuerto
                     </h6>
                     <button type="button" class="close text-white p-0 m-0" data-dismiss="modal">
                         <span>&times;</span>

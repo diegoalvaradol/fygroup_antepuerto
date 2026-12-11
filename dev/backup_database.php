@@ -95,12 +95,12 @@ $db = Database::get();
                                     <div class="h5 mb-0 font-weight-bold text-gray-800">
                                         <?php
                                         try {
-                                            $database = $db->query("SELECT DATABASE()")->fetchColumn();
+                                            $database = $db->query('SELECT DATABASE()')->fetchColumn();
                                             echo htmlspecialchars($database);
-                                        } catch(Exception $e){
-                                            echo "Error conexión";
+                                        } catch (Exception $e) {
+                                            echo 'Error conexión';
                                         }
-                                        ?>
+?>
                                     </div>
                                 </div>
                             </div>
@@ -111,7 +111,7 @@ $db = Database::get();
                                 <div class="card-body">
                                     <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Generar respaldo</div>
                                     <p class="text-muted">El archivo generado contendrá la estructura de las tablas y los datos registrados.</p>
-                                    <button class="btn btn-success btn-sm" onclick="downloadBakup()"><i class="fas fa-download mr-2"></i>Respaldo SQL</button>
+                                    <button class="btn btn-success btn-sm" onclick="downloadBakup()"><i class="fas fa-download"></i>Respaldo SQL</button>
                                 </div>
                             </div>
                         </div>
@@ -120,7 +120,7 @@ $db = Database::get();
                     <div class="card shadow mb-4">
                         <div class="card-header py-3">
                             <h6 class="m-0 font-weight-bold text-primary">
-                                <i class="fas fa-info-circle mr-2"></i>Recomendaciones
+                                <i class="fas fa-info-circle"></i>Recomendaciones
                             </h6>
                         </div>
 

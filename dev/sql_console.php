@@ -93,7 +93,7 @@ function ejecutarQuery($user)
                                         <tr>
                                             <?php foreach ($fila as $valor): ?>
                                                 <td>
-                                                    <?= htmlspecialchars((string)($valor ?? ''), ENT_QUOTES, 'UTF-8') ?>
+                                                    <?= htmlspecialchars((string) ($valor ?? ''), ENT_QUOTES, 'UTF-8') ?>
                                                 </td>
                                             <?php endforeach; ?>
                                         </tr>
@@ -220,7 +220,7 @@ $resultado = ejecutarQuery($user);
                                             </div>
                                         </div>
 
-                                        <button type="submit" class="btn btn-primary btn-sm btn-user"><i class="fas fa-check-circle mr-2"></i>Ejecutar</button>
+                                        <button type="submit" class="btn btn-primary btn-sm btn-user"><i class="fas fa-check-circle"></i>Ejecutar</button>
                                         <button type="reset" class='btn btn-warning btn-sm btn-user' onclick='location.href=window.location.href'><i class='fas fa-eraser'></i>Limpiar</button>
                                     </form>
                                 </div>

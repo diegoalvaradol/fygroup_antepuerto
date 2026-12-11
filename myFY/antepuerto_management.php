@@ -38,7 +38,7 @@ $capacity = $port->availableCapacity();
 $trucksInAntepuerto = $port->getTotalTrucksInAnpuerto($admin);
 
 /* 4. Ocupación */
-$percentUsage = $port->getPercentUsage($infoCfg['goals'],$admin);
+$percentUsage = $port->getPercentUsage($infoCfg['goals'], $admin);
 
 /* Validar superadmin */
 if (!$admin) {
@@ -680,7 +680,7 @@ function loadOperationalAlerts() {
         container.innerHTML +=
           '<div class="alert ' + cssClass + '">' +
             '<div class="font-weight-bold">' +
-                '<i class="fas ' + icon + ' mr-2"></i>' +
+                '<i class="fas ' + icon + '"></i>' +
                 escapeHTML(item.titulo) +
             '</div>' +
             '<small>' +

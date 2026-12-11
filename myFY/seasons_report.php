@@ -25,7 +25,7 @@ $sideBarSSL = menu::sideBarSSL();
 $mainTapBarSSL = menu::mainTapBarSSL();
 $footer = menu::footerSSL();
 $top = UIComponents::scrollToTopButton();
-$seasons = get::arraySeasons(0);
+$seasons = get::arraySeasons();
 $modals = new Modals($infoCfg, $arrayDivision, $releasedTime, $updateTime);
 
 /* Validar superadmin */
@@ -114,7 +114,11 @@ if (!$admin) {
                                                 </button>
 
                                                 <button type="button" class="btn btn-success btn-user" id="btnExcel" onclick="exportSeason()" disabled>
-                                                    <i class="fas fa-download"></i> <i class="fas fa-file-excel mr-2"></i>Excel
+                                                    <i class="fas fa-download"></i> <i class="fas fa-file-excel"></i>Temporada
+                                                </button>
+
+                                                <button type="button" class="btn btn-success btn-user" id="btnExcel2" onclick="exportTrucksPerWeek()" disabled>
+                                                    <i class="fas fa-download"></i> <i class="fas fa-file-excel"></i>Semana
                                                 </button>
                                             </div>
                                         </div>
@@ -202,7 +206,7 @@ var loadSeasonsReport = function() {
     data: { seasons },
 
     beforeSend() {
-      $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin mr-2"></i>Buscando...');
+      $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i>Buscando...');
       $('#loader').show();
       $div.hide();
     },
@@ -216,11 +220,13 @@ var loadSeasonsReport = function() {
         $('#seasonCardMini').fadeIn(150);
         $('#btnPrintSeasonsReport').prop('disabled', false);
         $('#btnExcel').prop('disabled', false);
+        $('#btnExcel2').prop('disabled', false);
       } else {
         $div.hide().empty();
         $('#seasonCardMini').fadeOut(150);
         $('#btnPrintSeasonsReport').prop('disabled', true);
         $('#btnExcel').prop('disabled', true);
+        $('#btnExcel2').prop('disabled', true);
 
         Swal.fire({
           icon: 'warning',
@@ -263,7 +269,20 @@ var loadSeasonsReport = function() {
 var exportSeason = function() {
   const seasons = $('#seasons').val();
 
-  if (seasons === '-' || !seasons) return;
-  window.location = `../controllers/seasonsReportExportController.php?seasons=${seasons}`;
+  if (seasons === '-' || !seasons) {
+    return;
+  }
+
+  window.location = `../controllers/seasonsReportExportController.php?seasons=${encodeURIComponent(seasons)}`;
+}
+
+var exportTrucksPerWeek = function() {
+  const seasons = $('#seasons').val();
+
+  if (seasons === '-' || !seasons) {
+    return;
+  }
+
+  window.location.href = `../controllers/trucksPerWeekReportExportController.php?seasons=${encodeURIComponent(seasons)}`;
 }
 </script>

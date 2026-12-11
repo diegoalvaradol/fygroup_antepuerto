@@ -25,7 +25,7 @@ $mainTapBarSSL = menu::mainTapBarSSL();
 $footer = menu::footerSSL();
 $top = UIComponents::scrollToTopButton();
 $regiones = get::regionesComunas();
-$seasons = get::arraySeasons(1);
+$seasons = get::arraySeasonsContract();
 $afp = get::arrayAFP();
 $civilStatus = get::arrayCivilStatus();
 $nacionalities = get::arrayNacionalities();
@@ -127,7 +127,7 @@ if (!$admin) {
                                     <div class="card-header py-3 d-flex align-items-center justify-content-between">
                                         <div>
                                             <h6 class="m-0 font-weight-bold text-primary">
-                                                <i class="fas fa-user-tie mr-2"></i>
+                                                <i class="fas fa-user-tie"></i>
                                                 Información del trabajador
                                             </h6>
                                             <small class="text-muted">
@@ -147,29 +147,38 @@ if (!$admin) {
                                                 <!-- RUN -->
                                                 <div class="col-sm-3">
                                                     <label class="text-gray-600 font-weight-bold small">R.U.N</label>
-                                                    <input type="hidden" name="run" id="run">
-                                                    <div class="form-control bg-light" id="detail-run">-</div>
+                                                    <input type="hidden" name="run_employee" id="run_employee">
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="form-control bg-light" id="detail-run">-</div>
+                                                        <i class="fas fa-check-circle fa-xl text-success ml-2" title="Verificado"></i>
+                                                    </div>
                                                 </div>
+                                            </div>
 
+                                            <div class="form-group row">
                                                 <!-- Nombre -->
                                                 <div class="col-sm-3">
                                                     <label class="text-gray-600 font-weight-bold small">Nombres</label>
-                                                    <input type="hidden" name="name" id="name">
-                                                    <div class="form-control bg-light" id="detail-name">-</div>
+                                                    <input type="text" class="form-control form-control-user" id="name_employee" name="name_employee">
                                                 </div>
 
                                                 <!-- Apellido -->
                                                 <div class="col-sm-3">
                                                     <label class="text-gray-600 font-weight-bold small">Apellidos</label>
-                                                    <input type="hidden" name="lastname" id="lastname">
-                                                    <div class="form-control bg-light" id="detail-lastname">-</div>
+                                                    <input type="text" class="form-control form-control-user" id="lastname_employee" name="lastname_employee">
                                                 </div>
 
                                                 <!-- Email -->
                                                 <div class="col-sm-3">
                                                     <label class="text-gray-600 font-weight-bold small">Correo Electrónico</label>
-                                                    <input type="hidden" name="email" id="email">
-                                                    <div class="form-control bg-light" id="detail-email">-</div>
+                                                    <input type="text" class="form-control form-control-user" id="email_employee" name="email_employee">
+                                                </div>
+
+                                                <!-- Fecha de Termino -->
+                                                <div class="col-sm-3">
+                                                    <label for="birthday" class="text-gray-600 font-weight-bold small">Fecha de Nacimiento</label>
+                                                    <input type="date" class="form-control form-control-user" id="birthday" name="birthday">
+                                                    <small class="text-danger" id="error-birthday"></small>
                                                 </div>
                                             </div>
 
@@ -325,7 +334,7 @@ if (!$admin) {
                                             </div>
 
                                             <button id="loadBtn" type="button" class="btn btn-primary btn-sm btn-user" onclick="saveNewContract()">
-                                                <span id="loadBtnText"><i class="fas fa-check-circle mr-2"></i>Generar</span>
+                                                <span id="loadBtnText"><i class="fas fa-check-circle"></i>Generar</span>
                                                 <span id="loadBtnSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
                                             </button>
                                             <button type="reset" class='btn btn-warning btn-sm btn-user' onclick='location.href=window.location.href'><i class='fas fa-eraser'></i>Limpiar</button>
@@ -372,28 +381,32 @@ if (!$admin) {
 var regiones = <?= json_encode($regiones, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>;
 
 var searchUser = function () {
-  const user = $('#run').select2('data')[0];
+  const userData = $('#run').select2('data');
+  const user = userData && userData.length ? userData[0] : null;
 
-  if (!user || user.id === '-') {
+  if (!user || !user.id || user.id === '-') {
     Swal.fire('Atención', 'Debe seleccionar un trabajador.', 'warning');
     return;
   }
 
+  const run = user.run || user.id;
+
   $('#userDetails').hide();
   $('#loader').show();
 
-  // Simulación de procesamiento
-  setTimeout(function() {
-    $('#detail-run').text(user.run || user.id);
-    $('#detail-name').text(user.name || '-');
-    $('#detail-lastname').text(user.last_name || '-');
-    $('#detail-email').text(user.email || '-');
+  setTimeout(function () {
+    $('#detail-run').text(run);
+
+    // Datos que recibirá contractController.php
+    $('#run_employee').val(run);
+    $('#name_employee').val(user.name || '');
+    $('#lastname_employee').val(user.last_name || '');
+    $('#email_employee').val(user.email || '');
 
     $('#loader').hide();
     $('#userDetails').slideDown();
-
   }, 500);
-}
+};
 
 /* Restringe el numero de telefono a 9 numeros */
 function limitarTelefono(input) {
@@ -412,7 +425,6 @@ const regionesComunas = <?= json_encode(
 ); ?>;
 
 const salaryInput = document.getElementById('salary');
-
 salaryInput.addEventListener('input', function () {
   // Eliminar todo excepto números
   let value = this.value.replace(/\D/g, '');
@@ -425,6 +437,186 @@ salaryInput.addEventListener('input', function () {
   this.value = value;
 });
 
+var saveNewContract = function () {
+  const form = $('#newContractForm');
+
+  // ==============================================
+  // 1. VALIDAR FORMULARIO
+  // ==============================================
+  if (!form.length) {
+    console.error('No se encontró el formulario newContractForm.');
+    return;
+  }
+
+  if (!form[0].checkValidity()) {
+    form[0].reportValidity();
+    return;
+  }
+
+  const selectFields = [
+    { id: '#region', name: 'Región' },
+    { id: '#commune', name: 'Comuna' },
+    { id: '#position', name: 'Cargo' },
+    { id: '#nationality', name: 'Nacionalidad' },
+    { id: '#civil_status', name: 'Estado civil' },
+    { id: '#afp', name: 'AFP' },
+    { id: '#prevision', name: 'Previsión' }
+  ];
+
+  for (const field of selectFields) {
+    const value = $(field.id).val();
+
+    if (!value || value === '-') {
+      Swal.fire(
+        'Atención',
+        'Debe seleccionar: ' + field.name,
+        'warning'
+      );
+
+      return;
+    }
+  }
+
+  // ==============================================
+  // 2. PREPARAR DATOS
+  // ==============================================
+  const formData = new FormData(form[0]);
+  const btn = $('#loadBtn');
+
+  btn.prop('disabled', true);
+
+  $('#loadBtnText').text('Generando contrato...');
+  $('#loadBtnSpinner').removeClass('d-none');
+
+  // ==============================================
+  // 3. PETICIÓN AJAX
+  // ==============================================
+  $.ajax({
+    url: '../controllers/contractController.php',
+    type: 'POST',
+    data: formData,
+    processData: false,
+    contentType: false,
+    dataType: 'json',
+    success: function (response) {
+      console.log('Respuesta contrato:', response);
+
+      // ======================================
+      // 4. VALIDAR RESPUESTA
+      // ======================================
+      if (!response || response.success !== true) {
+        Swal.fire(
+          'Atención',
+          response && response.message ? response.message : 'No fue posible generar el contrato.',
+          'warning'
+        );
+
+        return;
+      }
+
+      const data = response.data || {};
+
+      if (!data.id || !data.preview_pdf || !data.download_word) {
+        console.error('Datos recibidos:', data);
+
+        Swal.fire(
+          'Error',
+          'El servidor no devolvió correctamente los archivos generados.',
+          'error'
+        );
+
+        return;
+      }
+
+      // ======================================
+      // 5. MOSTRAR RESULTADO
+      // ======================================
+      Swal.fire({
+        icon: 'success',
+        title: 'Contrato generado',
+        html:
+          '<p>El contrato se generó correctamente.</p>' +
+          '<p><b>ID:</b> ' +
+          $('<div>').text(data.id).html() +
+          '</p>',
+
+        showCancelButton: true,
+        showDenyButton: true,
+        confirmButtonText: '<i class="fas fa-file-pdf mr-1"></i> Ver PDF',
+        confirmButtonColor: '#36b9cc',
+
+        denyButtonText: '<i class="fas fa-file-word mr-1"></i> Descargar Word',
+        denyButtonColor: '#1cc88a',
+
+        cancelButtonText: 'Cerrar',
+        cancelButtonColor: '#7b8fa2',
+        allowOutsideClick: false
+      })
+      .then(function (result) {
+        // ==================================
+        // 6. ABRIR PDF
+        // ==================================
+        if (result.isConfirmed) {
+          window.open(
+            data.preview_pdf,
+            '_blank',
+            'noopener'
+          );
+        }
+
+        // ==================================
+        // 7. DESCARGAR WORD
+        // ==================================
+        else if (result.isDenied) {
+          window.location.href = data.download_word;
+        }
+
+        // ==================================
+        // 8. ACTUALIZAR LISTADO
+        // ==================================
+        if (typeof loadContracts === 'function') {
+          loadContracts();
+        }
+      });
+    },
+
+    // ==========================================
+    // 9. ERROR AJAX
+    // ==========================================
+    error: function (xhr, status, error) {
+      console.error('Error AJAX:', {
+        status: status,
+        error: error,
+        response: xhr.responseText
+      });
+
+      let message = 'No fue posible generar el contrato.';
+
+      if (xhr.responseJSON && xhr.responseJSON.message) {
+        message = xhr.responseJSON.message;
+      } else if (xhr.status === 401) {
+        message = 'Tu sesión ha expirado. Inicia sesión nuevamente.';
+      } else if (xhr.status === 403) {
+        message = 'No tienes permisos para realizar esta operación.';
+      } else if (xhr.status === 422) {
+        message = 'Verifica los datos ingresados en el formulario.';
+      } else if (xhr.status === 500) {
+        message = 'Ocurrió un error interno al generar el contrato.';
+      }
+
+      Swal.fire('Error', message, 'error');
+    },
+
+    // ==========================================
+    // 10. FINALIZAR
+    // ==========================================
+    complete: function () {
+      btn.prop('disabled', false);
+      $('#loadBtnText').html('<i class="fas fa-check-circle"></i>Generar');
+      $('#loadBtnSpinner').addClass('d-none');
+    }
+  });
+};
 
 $(document).ready(function () {
   $('#run').select2({

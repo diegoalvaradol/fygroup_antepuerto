@@ -204,7 +204,7 @@ $modals = new Modals($infoCfg, $arrayDivision, $releasedTime, $updateTime);
                                             <input type="hidden" id="createdby" name="createdby" value="<?php echo $_SESSION['user']['run']; ?>">
                                             <input type="hidden" name="page" value="<?php echo $paginaActual; ?>">
                                             <button id="loadBtn" type="button" class="btn btn-primary btn-sm btn-user" onclick="saveInTermo()">
-                                              <span id="loadBtnText"><i class="fas fa-check-circle mr-2"></i>Guardar</span>
+                                              <span id="loadBtnText"><i class="fas fa-check-circle"></i>Guardar</span>
                                               <span id="loadBtnSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
                                             </button>
                                             <button type="reset" class='btn btn-warning btn-sm btn-user' onclick='location.href=window.location.href'><i class='fas fa-eraser'></i>Limpiar</button>
@@ -592,7 +592,7 @@ var editThermo = function(id) {
       $('#stay').val(data.stay);
       $('#observations').val(data.observations);
       $('#loadBtn').addClass('btn-info');
-      $('#loadBtnText').html('<i class="fas fa-check-circle mr-2"></i>Actualizar Termo');
+      $('#loadBtnText').html('<i class="fas fa-check-circle"></i>Actualizar Termo');
       $('#scrollTopBtn').trigger('click');
     },
     error: function() {

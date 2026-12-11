@@ -104,7 +104,7 @@ http_response_code(404);
                         </p>
 
                         <div class="alert alert-warning mt-4 mb-4">
-                            <i class="fas fa-clock mr-2"></i>
+                            <i class="fas fa-clock"></i>
                             Serás redirigido automáticamente en
                             <strong id="countdown">5</strong> segundos
                         </div>
@@ -155,7 +155,7 @@ http_response_code(404);
 
                         <div class="mt-3">
                             <a href="<?= $redirect_url; ?>" class="btn btn-fy btn-lg">
-                                <i class="fas fa-home mr-2"></i>
+                                <i class="fas fa-home"></i>
                                 Ir Ahora
                             </a>
                         </div>

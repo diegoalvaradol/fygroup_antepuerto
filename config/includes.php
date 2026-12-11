@@ -19,5 +19,6 @@ require_once __DIR__ . '/../models/class.company.php';
 require_once __DIR__ . '/../models/class.listPrice.php';
 require_once __DIR__ . '/../models/class.uiComponents.php';
 require_once __DIR__ . '/../models/class.modals.php';
+require_once __DIR__ . '/../models/class.contract.php';
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../functions/functions.php';
