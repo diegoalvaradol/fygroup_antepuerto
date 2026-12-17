@@ -78,7 +78,7 @@ http_response_code(404);
 <body>
     <div class="container error-panel">
         <div class="row justify-content-center">
-            <div class="col-xl-8 col-lg-10" style="margin-bottom: 50px;">
+            <div class="col-xl-8 col-lg-10 error-panel">
                 <div class="card error-card">
                     <div class="error-banner text-center">
                         <img src="../logos/new-logo-fygroup-bg-removed.png" alt="FYGroup" class="error-logo">

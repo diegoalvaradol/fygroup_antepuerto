@@ -305,8 +305,8 @@ function mostrarAccesoDenegado($usuario, $pagina, $url)
 
     $emails = [
         'diego.alvaraado@gmail.com',
-        'alvarado@fygroup.cl',
-        'flores@fygroup.cl',
+        'alvarado@fy-group.cl',
+        'flores@fy-group.cl',
     ];
 
     echo '
@@ -317,8 +317,8 @@ function mostrarAccesoDenegado($usuario, $pagina, $url)
             <meta http-equiv="X-UA-Compatible" content="IE=edge">
             <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
             <link href="../favicon/fygroup.ico" rel="icon">
-    <link href="../favicon/fygroup-256x256.png" rel="apple-touch-icon">
-    <link rel="manifest" href="../favicon/site.webmanifest">
+            <link href="../favicon/fygroup-256x256.png" rel="apple-touch-icon">
+            <link rel="manifest" href="../favicon/site.webmanifest">
             <title>FYGroup | Acceso Denegado</title>
             <meta http-equiv="refresh" content="5;url=dashboard.php">
 
@@ -413,15 +413,15 @@ function mostrarAccesoDenegado($usuario, $pagina, $url)
         // Configurar SMTP con CPanel
         $mail = new PHPMailer(true);
         $mail->isSMTP();
-        $mail->Host = 'mail.fygroup.cl';
+        $mail->Host = 'mail.fy-group.cl';
         $mail->SMTPAuth = true;
-        $mail->Username = 'soporte@fygroup.cl';
-        $mail->Password = 'Panul2026._';
+        $mail->Username = 'soporte@fy-group.cl';
+        $mail->Password = 'SoporteFyGroup#2026';
         $mail->SMTPSecure = 'ssl';
         $mail->Port = 465;
 
         $mail->CharSet = 'UTF-8';
-        $mail->setFrom('soporte@fygroup.cl', 'Soporte FYGroup');
+        $mail->setFrom('soporte@fy-group.cl', 'Soporte FYGroup');
 
         foreach ($emails as $email) {
             $mail->addAddress($email);
@@ -435,50 +435,82 @@ function mostrarAccesoDenegado($usuario, $pagina, $url)
                 <div style="max-width:700px;margin:auto;background:#1e293b;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.6);">
                     <!-- HEADER -->
                     <div style="text-align:center;padding:30px 20px;background:#020617;">
-                        <img src="' . $logo . '" style="width:180px;margin-bottom:15px;">
-                        <h1 style="margin:0;font-size:28px;color:#ef4444;">🚫 ACCESO DENEGADO</h1>
-                        <p style="margin:5px 0 0 0;font-size:14px;opacity:.7;">Alerta de seguridad del sistema</p>
+                        <img src="' . $logo . '" alt="FYGroup" style="width:180px;max-width:100%;height:auto;margin-bottom:15px;">
+
+                        <h1 style="margin:0;font-size:28px;color:#ef4444;">
+                            🚫 ACCESO DENEGADO
+                        </h1>
+
+                        <p style="margin:8px 0 0;font-size:14px;color:#94a3b8;">
+                            Alerta de seguridad del sistema
+                        </p>
                     </div>
 
                     <!-- ALERTA -->
                     <div style="padding:25px;">
-                        <div style="background:#450a0a;padding:15px 20px;border-left:6px solid #ef4444;border-radius:8px;font-size:15px;margin-bottom:25px;">
+                        <div style="background:#450a0a;padding:15px 20px;border-left:6px solid #ef4444;border-radius:8px;font-size:15px;margin-bottom:25px;color:#fecaca;">
                             Se detectó un intento de acceso no autorizado.
                         </div>
 
                         <!-- DATOS -->
-                        <table style="width:100%;border-collapse:separate;border-spacing:0;font-size:15px;background:#020617;border-radius:10px;overflow:hidden;">
+                        <table style="width:100%;border-collapse:separate;border-spacing:0;font-size:14px;background:#020617;border-radius:10px;overflow:hidden;color:#fff;">
                             <tr>
-                                <td style="padding:12px 15px;font-weight:bold;width:35%;color:#94a3b8;border-bottom:1px solid #1e293b;">👤 Usuario</td>
-                                <td style="padding:12px 15px;border-bottom:1px solid #1e293b;">' . htmlspecialchars($usuario) . '</td>
+                                <td style="padding:12px 15px;font-weight:bold;width:35%;color:#94a3b8;border-bottom:1px solid #1e293b;">
+                                    👤 Usuario
+                                </td>
+                                <td style="padding:12px 15px;border-bottom:1px solid #1e293b;">
+                                    ' . htmlspecialchars($usuario, ENT_QUOTES, 'UTF-8') . '
+                                </td>
                             </tr>
+
                             <tr>
-                                <td style="padding:12px 15px;font-weight:bold;color:#94a3b8;border-bottom:1px solid #1e293b;">📄 Página</td>
-                                <td style="padding:12px 15px;border-bottom:1px solid #1e293b;">' . htmlspecialchars($pagina) . '</td>
+                                <td style="padding:12px 15px;font-weight:bold;color:#94a3b8;border-bottom:1px solid #1e293b;">
+                                    📄 Página
+                                </td>
+                                <td style="padding:12px 15px;border-bottom:1px solid #1e293b;">
+                                    ' . htmlspecialchars($pagina, ENT_QUOTES, 'UTF-8') . '
+                                </td>
                             </tr>
+
                             <tr>
-                                <td style="padding:12px 15px;font-weight:bold;color:#94a3b8;border-bottom:1px solid #1e293b;">🌐 URL</td>
-                                <td style="padding:12px 15px;border-bottom:1px solid #1e293b;word-break:break-all;">' . htmlspecialchars($url) . '</td>
+                                <td style="padding:12px 15px;font-weight:bold;color:#94a3b8;border-bottom:1px solid #1e293b;">
+                                    🌐 URL
+                                </td>
+                                <td style="padding:12px 15px;border-bottom:1px solid #1e293b;word-break:break-all;">
+                                    ' . htmlspecialchars($url, ENT_QUOTES, 'UTF-8') . '
+                                </td>
                             </tr>
+
                             <tr>
-                                <td style="padding:12px 15px;font-weight:bold;color:#94a3b8;border-bottom:1px solid #1e293b;">🕒 Fecha</td>
-                                <td style="padding:12px 15px;border-bottom:1px solid #1e293b;">' . date('d-m-Y H:i:s') . '</td>
+                                <td style="padding:12px 15px;font-weight:bold;color:#94a3b8;border-bottom:1px solid #1e293b;">
+                                    🕒 Fecha
+                                </td>
+                                <td style="padding:12px 15px;border-bottom:1px solid #1e293b;">
+                                    ' . date('d-m-Y H:i:s') . '
+                                </td>
                             </tr>
+
                             <tr>
-                                <td style="padding:12px 15px;font-weight:bold;color:#94a3b8;">📡 IP</td>
-                                <td style="padding:12px 15px;">' . $_SERVER['REMOTE_ADDR'] . '</td>
+                                <td style="padding:12px 15px;font-weight:bold;color:#94a3b8;">
+                                    📡 IP
+                                </td>
+                                <td style="padding:12px 15px;">
+                                    ' . htmlspecialchars($_SERVER['REMOTE_ADDR'] ?? 'Desconocida', ENT_QUOTES, 'UTF-8') . '
+                                </td>
                             </tr>
                         </table>
 
                         <!-- BLOQUE FINAL -->
-                        <div style="margin-top:30px;padding:15px;background:#020617;border-radius:8px;font-size:14px;text-align:center;opacity:.8;">
+                        <div style="margin-top:30px;padding:15px;background:#020617;border-radius:8px;font-size:14px;text-align:center;color:#94a3b8;">
                             Este evento fue registrado automáticamente por el sistema FYGroup.
                         </div>
                     </div>
 
                     <!-- FOOTER -->
-                    <div style="text-align:center;padding:20px;font-size:12px;background:#020617;opacity:.6;">
-                        © ' . date('Y') . ' FYGroup.
+                    <div style="text-align:center;padding:20px;font-size:12px;background:#020617;color:#64748b;">
+                        © ' . date('Y') . ' FYGroup. Todos los derechos reservados.
+                        <br>
+                        Sistema Integral FYGroup
                     </div>
                 </div>
             </div>

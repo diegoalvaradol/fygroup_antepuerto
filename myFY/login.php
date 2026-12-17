@@ -135,7 +135,7 @@ require_once __DIR__ . '/../config/includes.php';
                             Acceso protegido
                         </span>
 
-                        <a href="mailto:soporte@fygroup.cl">
+                        <a href="mailto:soporte@fy-group.cl">
                             ¿Problemas para ingresar?
                         </a>
                     </div>

@@ -44,10 +44,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Configurar SMTP con CPanel
             $mail = new PHPMailer(true);
             $mail->isSMTP();
-            $mail->Host = 'mail.fygroup.cl';
+            $mail->Host = 'mail.fy-group.cl';
             $mail->SMTPAuth = true;
-            $mail->Username = 'soporte@fygroup.cl';
-            $mail->Password = 'Panul2026._';
+            $mail->Username = 'soporte@fy-group.cl';
+            $mail->Password = 'SoporteFyGroup#2026';
             $mail->SMTPSecure = 'ssl';
             $mail->Port = 465;
 
@@ -56,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $mail->Encoding = 'base64';
 
             // Datos del correo
-            $mail->setFrom('soporte@ssl-lines.com', 'Soporte FYGroup');
+            $mail->setFrom('soporte@fy-group.cl', 'Soporte FYGroup');
             $mail->addAddress($email);
             $mail->isHTML(true);
             $mail->Priority = 1;
