@@ -176,7 +176,9 @@ var verifyPort = function(city) {
         city: city
       },
       type: "POST",
-    }).done(function(x) {
+    }).done(function(response) {
+      var x = $.trim(response);
+
       if(x == 'NOOK'){
         Swal.fire({
           title: 'Oops...',
@@ -186,7 +188,15 @@ var verifyPort = function(city) {
         }).then((result) => {
           $('#city').val('').focus();
         });
-        }
+      }
+    }).fail(function(xhr) {
+      console.error('Error AJAX:', xhr.responseText);
+
+      Swal.fire({
+        title: 'Error',
+        text: 'No fue posible procesar la solicitud.',
+        icon: 'error'
+      });
     });
   }
 }
@@ -224,7 +234,9 @@ var saveChanges = function() {
     url: '../controllers/portSaveController.php',
     data: $('#editPortForm').serialize(),
     type: 'POST',
-  }).done(function(x) {
+  }).done(function(response) {
+    var x = $.trim(response);
+
     if(x == 'OK'){
       Swal.fire({
         title: '¡Éxito!',
@@ -242,6 +254,14 @@ var saveChanges = function() {
         cancelButtonColor: '#d33',
       });
     }
+  }).fail(function(xhr) {
+    console.error('Error AJAX:', xhr.responseText);
+
+    Swal.fire({
+      title: 'Error',
+      text: 'No fue posible procesar la solicitud.',
+      icon: 'error'
+    });
   });
 }
 
@@ -263,7 +283,9 @@ var deletePort = function(id) {
         url: '../controllers/portDeleteController.php',
         type: 'POST',
         data: { id: id },
-      }).done(function(x) {
+      }).done(function(response) {
+        var x = $.trim(response);
+
         if(x == 'OK'){
           Swal.fire({
             title: '¡Éxito!',
@@ -288,6 +310,14 @@ var deletePort = function(id) {
             cancelButtonColor: '#d33',
           });
         }
+      }).fail(function(xhr) {
+        console.error('Error AJAX:', xhr.responseText);
+
+        Swal.fire({
+          title: 'Error',
+          text: 'No fue posible procesar la solicitud.',
+          icon: 'error'
+        });
       });
     }
   });
@@ -330,7 +360,8 @@ var savePort = function() {
       url: '../controllers/portController.php',
       data: $('#portForm').serialize(),
       type: 'POST',
-    }).done(function(x) {
+    }).done(function(response) {
+      var x = $.trim(response);
       if(x == 'OK'){
         Swal.fire({
           title: '¡Éxito!',
@@ -352,6 +383,14 @@ var savePort = function() {
           btn.prop('disabled', false);
         });
       }
+    }).fail(function(xhr) {
+      console.error('Error AJAX:', xhr.responseText);
+
+      Swal.fire({
+        title: 'Error',
+        text: 'No fue posible procesar la solicitud.',
+        icon: 'error'
+      });
     });
   }
 }

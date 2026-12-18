@@ -93,7 +93,7 @@ $modals = new Modals($infoCfg, $arrayDivision, $releasedTime, $updateTime);
                         if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['container'])) {
                             echo $tracking->getTableTracking($_POST['container']);
                         }
-                    ?>
+?>
                 </div>
                 <!-- container-fluid -->
             </div>
@@ -192,7 +192,9 @@ var saveChanges = function() {
       url: '../controllers/trackingController.php',
       data: $('#addHourStackingForm').serialize(),
       type: 'POST',
-    }).done(function(x) {
+    }).done(function(response) {
+      var x = $.trim(response);
+
       if(x == 'OK'){
         Swal.fire({
           title: '¡Éxito!',
@@ -210,6 +212,14 @@ var saveChanges = function() {
           cancelButtonColor: '#d33',
         });
       }
+    }).fail(function(xhr) {
+      console.error('Error AJAX:', xhr.responseText);
+
+      Swal.fire({
+        title: 'Error',
+        text: 'No fue posible procesar la solicitud.',
+        icon: 'error'
+      });
     });
   }
 }

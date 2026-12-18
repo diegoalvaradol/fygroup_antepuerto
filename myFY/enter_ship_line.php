@@ -239,7 +239,9 @@ var verifyRut = function(rut) {
         rut: rut
       },
       type: "POST",
-    }).done(function(x) {
+    }).done(function(response) {
+      var x = $.trim(response);
+
       if(x == 'NOOK'){
         Swal.fire({
           title: 'Oops...',
@@ -250,6 +252,14 @@ var verifyRut = function(rut) {
           $('#rutShipLine').val('').focus();
         });
       }
+    }).fail(function(xhr) {
+      console.error('Error AJAX:', xhr.responseText);
+
+      Swal.fire({
+        title: 'Error',
+        text: 'No fue posible procesar la solicitud.',
+        icon: 'error'
+      });
     });
   }
 }
@@ -262,7 +272,9 @@ var verifyShipLine = function(name) {
         name: name
       },
       type: "POST",
-    }).done(function(x) {
+    }).done(function(response) {
+      var x = $.trim(response);
+
       if(x == 'NOOK'){
         Swal.fire({
           title: 'Oops...',
@@ -273,6 +285,14 @@ var verifyShipLine = function(name) {
           $('#shipline').val('').focus();
         });
       }
+    }).fail(function(xhr) {
+      console.error('Error AJAX:', xhr.responseText);
+
+      Swal.fire({
+        title: 'Error',
+        text: 'No fue posible procesar la solicitud.',
+        icon: 'error'
+      });
     });
   }
 }
@@ -310,7 +330,9 @@ var saveChanges = function() {
     url: '../controllers/shipLineUpdateController.php',
     data: $('#editLineForm').serialize(),
     type: 'POST',
-  }).done(function(x) {
+  }).done(function(response) {
+    var x = $.trim(response);
+
     if(x == 'OK'){
       Swal.fire({
         title: '¡Éxito!',
@@ -328,6 +350,14 @@ var saveChanges = function() {
         cancelButtonColor: '#d33',
       });
     }
+  }).fail(function(xhr) {
+    console.error('Error AJAX:', xhr.responseText);
+
+    Swal.fire({
+      title: 'Error',
+      text: 'No fue posible procesar la solicitud.',
+      icon: 'error'
+    });
   });
 }
 
@@ -349,7 +379,9 @@ var deleteShipLine = function(id) {
         url: '../controllers/shipLineDeleteController.php',
         type: 'POST',
         data: { id: id },
-      }).done(function(x) {
+      }).done(function(response) {
+        var x = $.trim(response);
+
         if(x == 'OK'){
           Swal.fire({
             title: '¡Éxito!',
@@ -374,6 +406,14 @@ var deleteShipLine = function(id) {
             cancelButtonColor: '#d33',
           });
         }
+      }).fail(function(xhr) {
+        console.error('Error AJAX:', xhr.responseText);
+
+        Swal.fire({
+          title: 'Error',
+          text: 'No fue posible procesar la solicitud.',
+          icon: 'error'
+        });
       });
     }
   });
@@ -416,7 +456,9 @@ var saveShipLine = function() {
       url: '../controllers/shipLineController.php',
       data: $('#shipLineForm').serialize(),
       type: 'POST',
-    }).done(function(x) {
+    }).done(function(response) {
+      var x = $.trim(response);
+
       if(x == 'OK'){
         Swal.fire({
           title: '¡Éxito!',
@@ -438,6 +480,14 @@ var saveShipLine = function() {
           btn.prop('disabled', false);
         });
       }
+    }).fail(function(xhr) {
+      console.error('Error AJAX:', xhr.responseText);
+
+      Swal.fire({
+        title: 'Error',
+        text: 'No fue posible procesar la solicitud.',
+        icon: 'error'
+      });
     });
   }
 }

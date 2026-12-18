@@ -289,7 +289,9 @@ var saveInfoUser = function() {
       url: '../controllers/userSaveController.php',
       data: $('#editUserInfoForm').serialize() + '&division=' + encodeURIComponent(division),
       type: 'POST',
-    }).done(function(x) {
+    }).done(function(response) {
+      var x = $.trim(response);
+
       if(x == 'OK'){
         Swal.fire({
           title: '¡Éxito!',
@@ -307,6 +309,14 @@ var saveInfoUser = function() {
           cancelButtonColor: '#d33',
         });
       }
+    }).fail(function(xhr) {
+      console.error('Error AJAX:', xhr.responseText);
+
+      Swal.fire({
+        title: 'Error',
+        text: 'No fue posible procesar la solicitud.',
+        icon: 'error'
+      });
     });
   }
 }

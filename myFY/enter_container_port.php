@@ -449,7 +449,9 @@ var saveChanges = function() {
       url: '../controllers/outerPortUpdateController.php',
       data: $('#addHourContainerForm').serialize(),
       type: 'POST',
-    }).done(function(x) {
+    }).done(function(response) {
+      var x = $.trim(response);
+
       if(x == 'OK'){
         Swal.fire({
           title: '¡Éxito!',
@@ -467,6 +469,14 @@ var saveChanges = function() {
           cancelButtonColor: '#d33',
         });
       }
+    }).fail(function(xhr) {
+      console.error('Error AJAX:', xhr.responseText);
+
+      Swal.fire({
+        title: 'Error',
+        text: 'No fue posible procesar la solicitud.',
+        icon: 'error'
+      });
     });
   }
 }
@@ -528,7 +538,9 @@ var saveInContainer = function() {
       url: '../controllers/outerPortController.php',
       data: $('#inContainerForm').serialize(),
       type: 'POST',
-    }).done(function(x) {
+    }).done(function(response) {
+      var x = $.trim(response);
+
       if(isUpdate == 1){
         if(x == 'OKUC'){
           Swal.fire({
@@ -574,6 +586,14 @@ var saveInContainer = function() {
           });
         }
       }
+    }).fail(function(xhr) {
+      console.error('Error AJAX:', xhr.responseText);
+
+      Swal.fire({
+        title: 'Error',
+        text: 'No fue posible procesar la solicitud.',
+        icon: 'error'
+      });
     });
   }
 }
@@ -594,7 +614,9 @@ var deleteTruck = function(id) {
         url: '../controllers/outerPortDeleteController.php',
         type: 'POST',
         data: { id: id },
-      }).done(function(x) {
+      }).done(function(response) {
+        var x = $.trim(response);
+
         if(x == 'OK'){
           Swal.fire({
             title: '¡Éxito!',
@@ -619,6 +641,14 @@ var deleteTruck = function(id) {
             cancelButtonColor: '#d33',
           });
         }
+      }).fail(function(xhr) {
+        console.error('Error AJAX:', xhr.responseText);
+
+        Swal.fire({
+          title: 'Error',
+          text: 'No fue posible procesar la solicitud.',
+          icon: 'error'
+        });
       });
     }
   });

@@ -345,7 +345,9 @@ var saveIntContainer = function() {
       url: '../controllers/internationalChargueController.php',
       data: $('#inInternationalContainerForm').serialize(),
       type: 'POST',
-    }).done(function(x) {
+    }).done(function(response) {
+      var x = $.trim(response);
+
       if(x == 'OK'){
         Swal.fire({
           title: '¡Éxito!',
@@ -367,6 +369,14 @@ var saveIntContainer = function() {
           btn.prop('disabled', false);
         });
       }
+    }).fail(function(xhr) {
+      console.error('Error AJAX:', xhr.responseText);
+
+      Swal.fire({
+        title: 'Error',
+        text: 'No fue posible procesar la solicitud.',
+        icon: 'error'
+      });
     });
   }
 }

@@ -287,7 +287,9 @@ var saveChanges = function() {
     url: '../controllers/shipUpdateController.php',
     data: $('#editShipForm').serialize(),
     type: 'POST',
-  }).done(function(x) {
+  }).done(function(response) {
+    var x = $.trim(response);
+
     if(x == 'OK'){
       Swal.fire({
         title: '¡Éxito!',
@@ -305,6 +307,14 @@ var saveChanges = function() {
         cancelButtonColor: '#d33',
       });
     }
+  }).fail(function(xhr) {
+    console.error('Error AJAX:', xhr.responseText);
+
+    Swal.fire({
+      title: 'Error',
+      text: 'No fue posible procesar la solicitud.',
+      icon: 'error'
+    });
   });
 }
 
@@ -326,7 +336,9 @@ var deleteShip = function(id) {
         url: '../controllers/shipDeleteController.php',
         type: 'POST',
         data: { id: id },
-      }).done(function(x) {
+      }).done(function(response) {
+        var x = $.trim(response);
+
         if(x == 'OK'){
           Swal.fire({
             title: '¡Éxito!',
@@ -351,6 +363,14 @@ var deleteShip = function(id) {
             cancelButtonColor: '#d33',
           });
         }
+      }).fail(function(xhr) {
+        console.error('Error AJAX:', xhr.responseText);
+
+        Swal.fire({
+          title: 'Error',
+          text: 'No fue posible procesar la solicitud.',
+          icon: 'error'
+        });
       });
     }
   });
@@ -386,7 +406,9 @@ var stackingShip = function(id, name, voyage, status) {
           shipId: id,
           status: status
         },
-      }).done(function(x) {
+      }).done(function(response) {
+        var x = $.trim(response);
+
         if(x == 'OK'){
           Swal.fire({
             title: '¡Éxito!',
@@ -404,6 +426,14 @@ var stackingShip = function(id, name, voyage, status) {
             cancelButtonColor: '#d33',
           });
         }
+      }).fail(function(xhr) {
+        console.error('Error AJAX:', xhr.responseText);
+
+        Swal.fire({
+          title: 'Error',
+          text: 'No fue posible procesar la solicitud.',
+          icon: 'error'
+        });
       });
     }
   });
@@ -464,7 +494,9 @@ var saveShip = function() {
       url: '../controllers/shipController.php',
       data: $('#shipForm').serialize(),
       type: 'POST',
-    }).done(function(x) {
+    }).done(function(response) {
+      var x = $.trim(response);
+
       if(x == 'OK'){
         Swal.fire({
           title: '¡Éxito!',
@@ -486,6 +518,14 @@ var saveShip = function() {
           btn.prop('disabled', false);
         });
       }
+    }).fail(function(xhr) {
+      console.error('Error AJAX:', xhr.responseText);
+
+      Swal.fire({
+        title: 'Error',
+        text: 'No fue posible procesar la solicitud.',
+        icon: 'error'
+      });
     });
   }
 }

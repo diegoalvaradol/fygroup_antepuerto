@@ -365,7 +365,9 @@ var saveChanges = function() {
       url: '../controllers/outerPortUpdateController.php',
       data: $('#addHourTermoForm').serialize(),
       type: 'POST',
-    }).done(function(x) {
+    }).done(function(response) {
+      var x = $.trim(response);
+
       if(x == 'OK'){
         Swal.fire({
           title: '¡Éxito!',
@@ -383,6 +385,14 @@ var saveChanges = function() {
           cancelButtonColor: '#d33',
         });
       }
+    }).fail(function(xhr) {
+      console.error('Error AJAX:', xhr.responseText);
+
+      Swal.fire({
+        title: 'Error',
+        text: 'No fue posible procesar la solicitud.',
+        icon: 'error'
+      });
     });
   }
 }
@@ -443,7 +453,9 @@ var saveInTermo = function() {
       url: '../controllers/outerPortController.php',
       data: $('#inTermoForm').serialize(),
       type: 'POST',
-    }).done(function(x) {
+    }).done(function(response) {
+      var x = $.trim(response);
+
       if(isUpdate == 1){
         if(x == 'OKUT'){
           Swal.fire({
@@ -489,6 +501,14 @@ var saveInTermo = function() {
           });
         }
       }
+    }).fail(function(xhr) {
+      console.error('Error AJAX:', xhr.responseText);
+
+      Swal.fire({
+        title: 'Error',
+        text: 'No fue posible procesar la solicitud.',
+        icon: 'error'
+      });
     });
   }
 }
@@ -511,7 +531,9 @@ var deleteTruck = function(id) {
         url: '../controllers/outerPortDeleteController.php',
         type: 'POST',
         data: { id: id },
-      }).done(function(x) {
+      }).done(function(response) {
+        var x = $.trim(response);
+
         if(x == 'OK'){
           Swal.fire({
             title: '¡Éxito!',
@@ -536,6 +558,14 @@ var deleteTruck = function(id) {
             cancelButtonColor: '#d33',
           });
         }
+      }).fail(function(xhr) {
+        console.error('Error AJAX:', xhr.responseText);
+
+        Swal.fire({
+          title: 'Error',
+          text: 'No fue posible procesar la solicitud.',
+          icon: 'error'
+        });
       });
     }
   });

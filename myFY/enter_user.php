@@ -228,7 +228,9 @@ var verifyRun = function(run) {
         run: run
       },
       type: "POST",
-    }).done(function(x) {
+    }).done(function(response) {
+      var x = $.trim(response);
+
       if(x == 'NOOK'){
         Swal.fire({
           title: 'Oops...',
@@ -241,6 +243,14 @@ var verifyRun = function(run) {
       }else{
         validaRun(run);
       }
+    }).fail(function(xhr) {
+      console.error('Error AJAX:', xhr.responseText);
+
+      Swal.fire({
+        title: 'Error',
+        text: 'No fue posible procesar la solicitud.',
+        icon: 'error'
+      });
     });
   }
 }
@@ -355,7 +365,9 @@ var saveNewUser = function() {
       url: '../controllers/userController.php',
       data: $('#newUserForm').serialize(),
       type: 'POST',
-    }).done(function(x) {
+    }).done(function(response) {
+      var x = $.trim(response);
+
       if(x == 'OK'){
         Swal.fire({
           title: '¡Éxito!',
@@ -373,6 +385,14 @@ var saveNewUser = function() {
           cancelButtonColor: '#d33',
         });
       }
+    }).fail(function(xhr) {
+      console.error('Error AJAX:', xhr.responseText);
+
+      Swal.fire({
+        title: 'Error',
+        text: 'No fue posible procesar la solicitud.',
+        icon: 'error'
+      });
     });
   }
 }
@@ -406,7 +426,9 @@ var saveChanges = function() {
     url: '../controllers/userResetPassword.php',
     data: $('#resetPasswordForm').serialize(),
     type: 'POST',
-  }).done(function(x) {
+  }).done(function(response) {
+    var x = $.trim(response);
+
     if(x == 'OK'){
       Swal.fire({
         title: '¡Éxito!',
@@ -431,6 +453,14 @@ var saveChanges = function() {
         cancelButtonColor: '#d33',
       });
     }
+  }).fail(function(xhr) {
+    console.error('Error AJAX:', xhr.responseText);
+
+    Swal.fire({
+      title: 'Error',
+      text: 'No fue posible procesar la solicitud.',
+      icon: 'error'
+    });
   });
 }
 

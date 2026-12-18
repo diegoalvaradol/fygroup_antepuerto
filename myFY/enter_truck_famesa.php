@@ -471,7 +471,8 @@ var saveInTruck = function() {
       url: '../controllers/famesaTruckController.php',
       data: $('#inTruckForm').serialize(),
       type: 'POST',
-    }).done(function(x) {
+    }).done(function(response) {
+      var x = $.trim(response);
       let successMsg = isUpdate == 1 ? '¡Camión actualizado con éxito!' : '¡Ingreso de camión registrado exitosamente!';
       let errorMsg   = isUpdate == 1 ? 'Error al actualizar el camión.' : 'Error al registrar el ingreso del camión.';
       let successCode = isUpdate == 1 ? 'OKU' : 'OK';
@@ -498,6 +499,14 @@ var saveInTruck = function() {
           btn.prop('disabled', false);
         });
       }
+    }).fail(function(xhr) {
+      console.error('Error AJAX:', xhr.responseText);
+
+      Swal.fire({
+        title: 'Error',
+        text: 'No fue posible procesar la solicitud.',
+        icon: 'error'
+      });
     });
   }
 };
@@ -520,7 +529,9 @@ var deleteTruck = function(id) {
         url: '../controllers/famesaTruckDeleteController.php',
         type: 'POST',
         data: { id: id },
-      }).done(function(x) {
+      }).done(function(response) {
+        var x = $.trim(response);
+
         if(x == 'OK'){
           Swal.fire({
             title: '¡Éxito!',
@@ -545,6 +556,14 @@ var deleteTruck = function(id) {
             cancelButtonColor: '#d33',
           });
         }
+      }).fail(function(xhr) {
+        console.error('Error AJAX:', xhr.responseText);
+
+        Swal.fire({
+          title: 'Error',
+          text: 'No fue posible procesar la solicitud.',
+          icon: 'error'
+        });
       });
     }
   });

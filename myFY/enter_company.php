@@ -202,7 +202,9 @@ var verifyCompany = function(name) {
         name: name
       },
       type: "POST",
-    }).done(function(x) {
+    }).done(function(response) {
+      var x = $.trim(response);
+
       if(x == 'NOOK'){
         Swal.fire({
           title: 'Oops...',
@@ -213,6 +215,14 @@ var verifyCompany = function(name) {
           $('#company').val('').focus();
         });
       }
+    }).fail(function(xhr) {
+      console.error('Error AJAX:', xhr.responseText);
+
+      Swal.fire({
+        title: 'Error',
+        text: 'No fue posible procesar la solicitud.',
+        icon: 'error'
+      });
     });
   }
 }
@@ -251,7 +261,9 @@ var saveChanges = function() {
     url: '../controllers/companyUpdateController.php',
     data: $('#editCompanyForm').serialize(),
     type: 'POST',
-  }).done(function(x) {
+  }).done(function(response) {
+    var x = $.trim(response);
+
     if (x === 'OK') {
       Swal.fire({
         title: '¡Éxito!',
@@ -269,6 +281,14 @@ var saveChanges = function() {
         cancelButtonColor: '#d33',
       });
     }
+  }).fail(function(xhr) {
+    console.error('Error AJAX:', xhr.responseText);
+
+    Swal.fire({
+      title: 'Error',
+      text: 'No fue posible procesar la solicitud.',
+      icon: 'error'
+    });
   });
 }
 
@@ -296,7 +316,9 @@ var deleteCompany = function(id, name, exporter, agency) {
           exporter: exporter,
           agency: agency
         },
-      }).done(function(x) {
+      }).done(function(response) {
+        var x = $.trim(response);
+
         if(x == 'OK'){
           Swal.fire({
             title: '¡Éxito!',
@@ -323,6 +345,14 @@ var deleteCompany = function(id, name, exporter, agency) {
         }
       });
     }
+  }).fail(function(xhr) {
+    console.error('Error AJAX:', xhr.responseText);
+
+    Swal.fire({
+      title: 'Error',
+      text: 'No fue posible procesar la solicitud.',
+      icon: 'error'
+    });
   });
 }
 
@@ -363,7 +393,9 @@ var saveCompany = function() {
       url: '../controllers/companyController.php',
       data: $('#companyForm').serialize(),
       type: 'POST',
-    }).done(function(x) {
+    }).done(function(response) {
+      var x = $.trim(response);
+
       if(x == 'OK'){
         Swal.fire({
           title: '¡Éxito!',
@@ -385,6 +417,14 @@ var saveCompany = function() {
           btn.prop('disabled', false);
         });
       }
+    }).fail(function(xhr) {
+      console.error('Error AJAX:', xhr.responseText);
+
+      Swal.fire({
+        title: 'Error',
+        text: 'No fue posible procesar la solicitud.',
+        icon: 'error'
+      });
     });
   }
 }

@@ -292,7 +292,9 @@ var saveVesselTransfer = function() {
       url: '../controllers/vesselTransferController.php',
       data: $('#vesselTransferForm').serialize(),
       type: 'POST',
-    }).done(function(x) {
+    }).done(function(response) {
+      var x = $.trim(response);
+
       Swal.fire({
         title: "¿Estás seguo de realizar el roleo?",
         text: "EL roleo consta de un total de ("+rowId.length+") camiones.",
@@ -345,6 +347,14 @@ var saveVesselTransfer = function() {
           spinner.addClass('d-none');
           btn.prop('disabled', false);
         }
+      });
+    }).fail(function(xhr) {
+      console.error('Error AJAX:', xhr.responseText);
+
+      Swal.fire({
+        title: 'Error',
+        text: 'No fue posible procesar la solicitud.',
+        icon: 'error'
       });
     });
   }

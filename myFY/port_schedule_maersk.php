@@ -269,7 +269,9 @@ var bookVesselSystem = function(voyage) {
         url: '../controllers/shipController.php',
         data: $('#portScheduleForm_'+voyage).serialize(),
         type: 'POST',
-      }).done(function(x) {
+      }).done(function(response) {
+        var x = $.trim(response);
+
         if (x === 'OK') {
           Swal.fire({
             title: '¡Éxito!',
@@ -290,6 +292,14 @@ var bookVesselSystem = function(voyage) {
             icon: 'warning'
           });
         }
+      }).fail(function(xhr) {
+        console.error('Error AJAX:', xhr.responseText);
+
+        Swal.fire({
+          title: 'Error',
+          text: 'No fue posible procesar la solicitud.',
+          icon: 'error'
+        });
       });
     } else {
       Swal.fire({
