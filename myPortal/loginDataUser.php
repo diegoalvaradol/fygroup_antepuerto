@@ -14,10 +14,7 @@ if (!isset($_SESSION['user']) || !is_array($_SESSION['user'])) {
 // Tiempo máximo de inactividad: 30 minutos.
 $timeout = 1800;
 
-if (
-    isset($_SESSION['last_session']) &&
-    (time() - $_SESSION['last_session'] > $timeout)
-) {
+if (isset($_SESSION['last_session']) && (time() - $_SESSION['last_session'] > $timeout)) {
     session_unset();
     session_destroy();
 
@@ -64,16 +61,11 @@ if ($name === '') {
     $name = 'Usuario';
 }
 
-
 $division = $arrayDivision[$user['division']] ?? 'Usuario autorizado';
 
 function e($value)
 {
-    return htmlspecialchars(
-        (string) $value,
-        ENT_QUOTES,
-        'UTF-8'
-    );
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 ?>
 
