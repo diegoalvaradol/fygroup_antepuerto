@@ -338,7 +338,7 @@ var saveChanges = function() {
         title: '¡Éxito!',
         text: '¡Linea actualizada con éxito!',
         icon: 'success',
-        confirmButtonColor: '#4CAF50'
+        confirmButtonColor: '#4caf50'
       }).then((result) => {
         window.location = '<?php echo generateSecureLink('enter_ship_line'); ?>&page=' + paginaActual;
       });
@@ -387,7 +387,7 @@ var deleteShipLine = function(id) {
             title: '¡Éxito!',
             text: '¡Linea eliminada con éxito!',
             icon: 'success',
-            confirmButtonColor: '#4CAF50'
+            confirmButtonColor: '#4caf50'
           }).then((result) => {
             window.location = '<?php echo generateSecureLink('enter_ship_line'); ?>&page=' + paginaActual;
           });
@@ -464,7 +464,7 @@ var saveShipLine = function() {
           title: '¡Éxito!',
           text: '¡Linea registrada con éxito!',
           icon: 'success',
-          confirmButtonColor: '#4CAF50'
+          confirmButtonColor: '#4caf50'
         }).then((result) => {
           window.location = '<?php echo generateSecureLink('enter_ship_line'); ?>&page=' + paginaActual;
         });

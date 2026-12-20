@@ -343,7 +343,7 @@ var validarContenedor = function (container){
       html: 'El número de contenedor: '+container+' es inválido. </br> ¿Deseas ingresarlo de todas formas?',
       icon: 'info',
       showCancelButton: true,
-      confirmButtonColor: '#4CAF50',
+      confirmButtonColor: '#4caf50',
       cancelButtonColor: '#d33',
       confirmButtonText: "Si, continuar!",
       cancelButtonText: "No, editar!",
@@ -457,7 +457,7 @@ var saveChanges = function() {
           title: '¡Éxito!',
           text: '¡Hora de salida ingresada con éxito!',
           icon: 'success',
-          confirmButtonColor: '#4CAF50'
+          confirmButtonColor: '#4caf50'
         }).then((result) => {
           window.location = '<?php echo generateSecureLink('enter_container_port'); ?>&page=' + paginaActual;
         });
@@ -547,7 +547,7 @@ var saveInContainer = function() {
             title: '¡Éxito!',
             html: '¡Contenedor <b>'+container+'</b> actualizado con éxito!',
             icon: 'success',
-            confirmButtonColor: '#4CAF50'
+            confirmButtonColor: '#4caf50'
           }).then((result) => {
             window.location = '<?php echo generateSecureLink('enter_container_port'); ?>&page=' + paginaActual;
           });
@@ -569,7 +569,7 @@ var saveInContainer = function() {
             title: '¡Éxito!',
             html: '¡Contenedor <b>'+container+'</b> ingresado con éxito!',
             icon: 'success',
-            confirmButtonColor: '#4CAF50'
+            confirmButtonColor: '#4caf50'
           }).then((result) => {
             window.location = '<?php echo generateSecureLink('enter_container_port'); ?>&page=' + paginaActual;
           });
@@ -622,7 +622,7 @@ var deleteTruck = function(id) {
             title: '¡Éxito!',
             text: 'Camión eliminado con éxito!',
             icon: 'success',
-            confirmButtonColor: '#4CAF50'
+            confirmButtonColor: '#4caf50'
           }).then((result) => {
             window.location = '<?php echo generateSecureLink('enter_container_port'); ?>';
           });

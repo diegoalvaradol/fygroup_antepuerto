@@ -300,7 +300,7 @@ var saveVesselTransfer = function() {
         text: "EL roleo consta de un total de ("+rowId.length+") camiones.",
         icon: "info",
         showCancelButton: true,
-        confirmButtonColor: "#4CAF50",
+        confirmButtonColor: "#4caf50",
         cancelButtonColor: "#d33",
         confirmButtonText: "Sí, rolear",
         cancelButtonText: "No, cancelar"
@@ -311,7 +311,7 @@ var saveVesselTransfer = function() {
               title: '¡Éxito!',
               text: 'Roleo realizado con éxito!',
               icon: 'success',
-              confirmButtonColor: '#4CAF50'
+              confirmButtonColor: '#4caf50'
             }).then((result) => {
               window.location = '<?php echo generateSecureLink('vessel_transfer'); ?>';
             });

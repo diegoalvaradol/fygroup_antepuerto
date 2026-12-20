@@ -373,7 +373,7 @@ var saveChanges = function() {
           title: '¡Éxito!',
           text: '¡Hora de salida ingresada con éxito!',
           icon: 'success',
-          confirmButtonColor: '#4CAF50'
+          confirmButtonColor: '#4caf50'
         }).then((result) => {
           window.location = '<?php echo generateSecureLink('enter_thermo_port'); ?>&page=' + paginaActual;
         });
@@ -462,7 +462,7 @@ var saveInTermo = function() {
             title: '¡Éxito!',
             text: '¡Termo actualizado con éxito!',
             icon: 'success',
-            confirmButtonColor: '#4CAF50'
+            confirmButtonColor: '#4caf50'
           }).then((result) => {
             window.location = '<?php echo generateSecureLink('enter_thermo_port'); ?>&page=' + paginaActual;
           });
@@ -484,7 +484,7 @@ var saveInTermo = function() {
             title: '¡Éxito!',
             text: '¡Ingreso de termo registrado exitosamente!',
             icon: 'success',
-            confirmButtonColor: '#4CAF50'
+            confirmButtonColor: '#4caf50'
           }).then((result) => {
             window.location = '<?php echo generateSecureLink('enter_thermo_port'); ?>&page=' + paginaActual;
           });
@@ -539,7 +539,7 @@ var deleteTruck = function(id) {
             title: '¡Éxito!',
             text: 'Camión eliminado con éxito!',
             icon: 'success',
-            confirmButtonColor: '#4CAF50'
+            confirmButtonColor: '#4caf50'
           }).then((result) => {
             window.location = '<?php echo generateSecureLink('enter_thermo_port'); ?>&page=' + paginaActual;
           });

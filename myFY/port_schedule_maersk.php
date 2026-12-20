@@ -259,7 +259,7 @@ var bookVesselSystem = function(voyage) {
     text: "Crear nave de manera automática en el sistema a partir de los datos entregados por Itinerario de Maersk.",
     icon: "info",
     showCancelButton: true,
-    confirmButtonColor: "#4CAF50",
+    confirmButtonColor: "#4caf50",
     cancelButtonColor: "#d33",
     confirmButtonText: "Sí, crear",
     cancelButtonText: "No, cancelar"
@@ -277,7 +277,7 @@ var bookVesselSystem = function(voyage) {
             title: '¡Éxito!',
             text: '¡Motonave creada con éxito!',
             icon: 'success',
-            confirmButtonColor: '#4CAF50'
+            confirmButtonColor: '#4caf50'
           });
         } else if (x === 'NOOK') {
           Swal.fire({

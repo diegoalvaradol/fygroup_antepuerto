@@ -295,7 +295,7 @@ var saveChanges = function() {
         title: '¡Éxito!',
         text: '¡Motonave actualizada con éxito!',
         icon: 'success',
-        confirmButtonColor: '#4CAF50'
+        confirmButtonColor: '#4caf50'
       }).then((result) => {
         window.location = '<?php echo generateSecureLink('enter_ship'); ?>&page=' + paginaActual;
       });
@@ -344,7 +344,7 @@ var deleteShip = function(id) {
             title: '¡Éxito!',
             text: '¡Motonave eliminada con éxito!',
             icon: 'success',
-            confirmButtonColor: '#4CAF50'
+            confirmButtonColor: '#4caf50'
           }).then((result) => {
             window.location = '<?php echo generateSecureLink('enter_ship'); ?>&page=' + paginaActual;
           });
@@ -414,7 +414,7 @@ var stackingShip = function(id, name, voyage, status) {
             title: '¡Éxito!',
             html: 'Embarque de:'+'</br>'+'Motonave: '+name+' - Viaje: '+voyage+'</br>'+'Fue '+statusMsg+' con éxito.',
             icon: 'success',
-            confirmButtonColor: '#4CAF50'
+            confirmButtonColor: '#4caf50'
           }).then((result) => {
             window.location = '<?php echo generateSecureLink('enter_ship'); ?>&page=' + paginaActual;
           });
@@ -502,7 +502,7 @@ var saveShip = function() {
           title: '¡Éxito!',
           text: '¡Motonave registrada con éxito!',
           icon: 'success',
-          confirmButtonColor: '#4CAF50'
+          confirmButtonColor: '#4caf50'
         }).then((result) => {
           window.location = '<?php echo generateSecureLink('enter_ship'); ?>&page=' + paginaActual;
         });

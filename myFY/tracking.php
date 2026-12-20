@@ -200,7 +200,7 @@ var saveChanges = function() {
           title: '¡Éxito!',
           text: '¡Hora registrada con éxito!',
           icon: 'success',
-          confirmButtonColor: '#4CAF50'
+          confirmButtonColor: '#4caf50'
         }).then((result) => {
           window.location = '<?php echo generateSecureLink('tracking'); ?>';
         });

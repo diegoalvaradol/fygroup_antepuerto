@@ -399,7 +399,7 @@ function saveChanges(formId) {
           title: '¡Éxito!',
           text: 'Hora guardada correctamente.',
           icon: 'success',
-          confirmButtonColor: '#4CAF50'
+          confirmButtonColor: '#4caf50'
         }).then(() => {
           window.location = '<?php echo generateSecureLink('enter_truck_famesa'); ?>&page=' + paginaActual;
         });
@@ -483,7 +483,7 @@ var saveInTruck = function() {
           title: '¡Éxito!',
           text: successMsg,
           icon: 'success',
-          confirmButtonColor: '#4CAF50'
+          confirmButtonColor: '#4caf50'
         }).then(() => {
           window.location = '<?php echo generateSecureLink('enter_truck_famesa'); ?>&page=' + paginaActual;
         });
@@ -537,7 +537,7 @@ var deleteTruck = function(id) {
             title: '¡Éxito!',
             text: 'Camión eliminado con éxito!',
             icon: 'success',
-            confirmButtonColor: '#4CAF50'
+            confirmButtonColor: '#4caf50'
           }).then((result) => {
             window.location = '<?php echo generateSecureLink('enter_truck_famesa'); ?>&page=' + paginaActual;
           });

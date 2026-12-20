@@ -373,7 +373,7 @@ var saveNewUser = function() {
           title: '¡Éxito!',
           text: '¡Usuario ingresado con éxito!',
           icon: 'success',
-          confirmButtonColor: '#4CAF50'
+          confirmButtonColor: '#4caf50'
         }).then((result) => {
           window.location = '<?php echo generateSecureLink('enter_user'); ?>&page=' + paginaActual;
         });
@@ -434,7 +434,7 @@ var saveChanges = function() {
         title: '¡Éxito!',
         text: 'Contraseña actualizada con éxito!',
         icon: 'success',
-        confirmButtonColor: '#4CAF50'
+        confirmButtonColor: '#4caf50'
       }).then((result) => {
         window.location = '<?php echo generateSecureLink('enter_user'); ?>&page=' + paginaActual;
       });
@@ -465,15 +465,17 @@ var saveChanges = function() {
 }
 
 var changeStatusUser = function (run, status) {
-  var statusLabel, statusMsg;
+  var statusLabel, statusMsg, colorBtn;
   var paginaActual = $('input[name="page"]').val();
 
   if (status == 1) {
     statusLabel = 'habilitar';
     statusMsg = 'habilitado';
+    colorBtn = '#4caf50';
   } else {
     statusLabel = 'deshabilitar';
     statusMsg = 'deshabilitado';
+    colorBtn = '#dc3545';
   }
 
   Swal.fire({
@@ -481,7 +483,7 @@ var changeStatusUser = function (run, status) {
     html: `¿Estás seguro de ${statusLabel} este usuario?`,
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#dc3545',
+    confirmButtonColor: colorBtn,
     cancelButtonColor: '#6c757d',
     confirmButtonText: `Sí, ${statusLabel} usuario`,
     cancelButtonText: 'Cancelar',
@@ -494,13 +496,15 @@ var changeStatusUser = function (run, status) {
           run: run,
           status: status
         },
-      }).done(function (x) {
+      }).done(function(response) {
+        var x = $.trim(response);
+
         if (x == 'OK') {
           Swal.fire({
             title: 'Éxito',
             text: `Usuario ${statusMsg} correctamente.`,
             icon: 'success',
-            confirmButtonColor: '#4CAF50'
+            confirmButtonColor: '#4caf50'
           }).then(() => {
             window.location = '<?php echo generateSecureLink('enter_user'); ?>&page=' + paginaActual;
           });
@@ -512,6 +516,14 @@ var changeStatusUser = function (run, status) {
             confirmButtonColor: '#d33',
           });
         }
+      }).fail(function(xhr) {
+        console.error('Error AJAX:', xhr.responseText);
+
+        Swal.fire({
+          title: 'Error',
+          text: 'No fue posible procesar la solicitud.',
+          icon: 'error'
+        });
       });
     }
   });

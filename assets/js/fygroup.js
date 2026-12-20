@@ -83,25 +83,37 @@ var saveInfoUser = function () {
       url: '../controllers/userSaveController.php',
       data: $('#editUserInfoForm').serialize(),
       type: 'POST',
-    }).done(function (x) {
-      if (x == 'OK') {
+    })
+      .done(function (response) {
+        var x = $.trim(response);
+
+        if (x == 'OK') {
+          Swal.fire({
+            title: '¡Éxito!',
+            html: '¡Información actualizada con éxito! </br> Por motivos de seguridad deberás iniciar sesión nuevamente.',
+            icon: 'success',
+            confirmButtonColor: '#4caf50',
+          }).then((result) => {
+            window.location = 'logout.php';
+          });
+        } else {
+          Swal.fire({
+            title: 'Oops...',
+            text: 'Error al actualizar la información.',
+            icon: 'error',
+            cancelButtonColor: '#d33',
+          });
+        }
+      })
+      .fail(function (xhr) {
+        console.error('Error AJAX:', xhr.responseText);
+
         Swal.fire({
-          title: '¡Éxito!',
-          html: '¡Información actualizada con éxito! </br> Por motivos de seguridad deberás iniciar sesión nuevamente.',
-          icon: 'success',
-          confirmButtonColor: '#4CAF50',
-        }).then((result) => {
-          window.location = 'logout.php';
-        });
-      } else {
-        Swal.fire({
-          title: 'Oops...',
-          text: 'Error al actualizar la información.',
+          title: 'Error',
+          text: 'No fue posible procesar la solicitud.',
           icon: 'error',
-          cancelButtonColor: '#d33',
         });
-      }
-    });
+      });
   }
 };
 
@@ -110,23 +122,35 @@ var saveNewGoals = function () {
     url: '../controllers/configSaveController.php',
     data: $('#addGoalForm').serialize(),
     type: 'POST',
-  }).done(function (x) {
-    if (x == 'OK') {
+  })
+    .done(function (response) {
+      var x = $.trim(response);
+
+      if (x == 'OK') {
+        Swal.fire({
+          title: '¡Éxito!',
+          text: '¡Ocupación actualizada con éxito!',
+          icon: 'success',
+          confirmButtonColor: '#4caf50',
+        });
+      } else {
+        Swal.fire({
+          title: 'Oops...',
+          text: 'Error al actualizar la ocupación.',
+          icon: 'error',
+          cancelButtonColor: '#d33',
+        });
+      }
+    })
+    .fail(function (xhr) {
+      console.error('Error AJAX:', xhr.responseText);
+
       Swal.fire({
-        title: '¡Éxito!',
-        text: '¡Ocupación actualizada con éxito!',
-        icon: 'success',
-        confirmButtonColor: '#4CAF50',
-      });
-    } else {
-      Swal.fire({
-        title: 'Oops...',
-        text: 'Error al actualizar la ocupación.',
+        title: 'Error',
+        text: 'No fue posible procesar la solicitud.',
         icon: 'error',
-        cancelButtonColor: '#d33',
       });
-    }
-  });
+    });
 };
 
 /* Actualiza reloj */

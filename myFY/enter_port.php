@@ -242,7 +242,7 @@ var saveChanges = function() {
         title: '¡Éxito!',
         text: '¡Puerto actualizado con éxito!',
         icon: 'success',
-        confirmButtonColor: '#4CAF50'
+        confirmButtonColor: '#4caf50'
       }).then((result) => {
         window.location = '<?php echo generateSecureLink('enter_port'); ?>&page=' + paginaActual;
       });
@@ -291,7 +291,7 @@ var deletePort = function(id) {
             title: '¡Éxito!',
             text: '¡Puerto eliminada con éxito!',
             icon: 'success',
-            confirmButtonColor: '#4CAF50'
+            confirmButtonColor: '#4caf50'
           }).then((result) => {
             window.location = '<?php echo generateSecureLink('enter_port'); ?>&page=' + paginaActual;
           });
@@ -367,7 +367,7 @@ var savePort = function() {
           title: '¡Éxito!',
           text: '¡Puerto registrado con éxito!',
           icon: 'success',
-          confirmButtonColor: '#4CAF50'
+          confirmButtonColor: '#4caf50'
         }).then((result) => {
           window.location = '<?php echo generateSecureLink('enter_port'); ?>&page=' + paginaActual;
         });

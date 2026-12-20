@@ -64,11 +64,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $mail->Body = '
                 <div style="font-family: Arial, sans-serif; background-color: #f7f7f7; padding: 30px; text-align: center;">
                     <div style="background-color: #fff; padding: 30px; border-radius: 8px; display: inline-block; max-width: 500px;">
-                        <h2 style="color: #4CAF50;">Hola ' . htmlspecialchars($nombreUsuario) . ' 👋</h2>
+                        <h2 style="color: #4caf50;">Hola ' . htmlspecialchars($nombreUsuario) . ' 👋</h2>
                         <p style="color: #555;">Hemos recibido una solicitud para reestablecer tu contraseña.</p>
                         <p style="color: #555;">Haz clic en el siguiente botón para continuar:</p>
                         <p style="margin: 30px 0;">
-                            <a href="' . $link . '" style="background-color: #4CAF50; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px;">Reestablecer Contraseña</a>
+                            <a href="' . $link . '" style="background-color: #4caf50; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px;">Reestablecer Contraseña</a>
                         </p>
                         <p style="color: #888;">Si no solicitaste este cambio, puedes ignorar este correo.</p>
                         <hr style="margin: 30px 20px;">

@@ -2212,11 +2212,17 @@ class outerPort extends iQuery
             sh.voyage
             FROM $this->table op
             JOIN app_ships sh ON op.vessel_id = sh.ship_id
-            WHERE (op.arrival_date BETWEEN :inicio AND :fin) OR (op.departure_date BETWEEN :inicio AND :fin)
+            WHERE (op.arrival_date BETWEEN :inicio1 AND :fin1) OR (op.departure_date BETWEEN :inicio2 AND :fin2)
             ORDER BY $this->countervessel ASC
         ";
 
-        $list = parent::findAllStatic($sql, ['inicio' => $inicioDatetime, 'fin' => $finDatetime]);
+        $list = parent::findAllStatic($sql, [
+            'inicio1' => $inicioDatetime,
+            'fin1' => $finDatetime,
+            'inicio2' => $inicioDatetime,
+            'fin2' => $finDatetime,
+        ]);
+
         if ($list->length()) {
             $rows = $status = '';
             $totalPallets = $totalCamiones = 0;
@@ -2407,10 +2413,16 @@ class outerPort extends iQuery
         sh.ship_line
         FROM $this->table op
         JOIN app_ships sh ON op.vessel_id = sh.ship_id
-        WHERE (op.arrival_date BETWEEN :inicio AND :fin) OR (op.departure_date BETWEEN :inicio AND :fin)
+        WHERE (op.arrival_date BETWEEN :inicio1 AND :fin1) OR (op.departure_date BETWEEN :inicio2 AND :fin2)
         ORDER BY $this->countervessel ASC";
 
-        $list = parent::findAllStatic($sql, ['inicio' => $inicioDatetime,'fin' => $finDatetime]);
+        $list = parent::findAllStatic($sql, [
+            'inicio1' => $inicioDatetime,
+            'fin1' => $finDatetime,
+            'inicio2' => $inicioDatetime,
+            'fin2' => $finDatetime,
+        ]);
+
         $spreadsheet = new Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
 
@@ -2553,11 +2565,16 @@ class outerPort extends iQuery
                 sh.ship_line
             FROM $this->table op
             JOIN app_ships sh ON op.vessel_id = sh.ship_id
-            WHERE (op.arrival_date BETWEEN :inicio AND :fin) OR (op.departure_date BETWEEN :inicio AND :fin)
+            WHERE (op.arrival_date BETWEEN :inicio1 AND :fin1) OR (op.departure_date BETWEEN :inicio2 AND :fin2)
             ORDER BY $this->countervessel ASC
         ";
 
-        $list = parent::findAllStatic($sql, ['inicio' => $inicioDatetime,'fin' => $finDatetime]);
+        $list = parent::findAllStatic($sql, [
+            'inicio1' => $inicioDatetime,
+            'fin1' => $finDatetime,
+            'inicio2' => $inicioDatetime,
+            'fin2' => $finDatetime,
+        ]);
 
         ob_start();
         ?>

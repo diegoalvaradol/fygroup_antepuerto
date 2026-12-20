@@ -269,7 +269,7 @@ var saveChanges = function() {
         title: '¡Éxito!',
         text: '¡Empresa actualizada con éxito!',
         icon: 'success',
-        confirmButtonColor: '#4CAF50'
+        confirmButtonColor: '#4caf50'
       }).then(() => {
         window.location = '<?php echo generateSecureLink('enter_company'); ?>&page='+ paginaActual;
       });
@@ -324,7 +324,7 @@ var deleteCompany = function(id, name, exporter, agency) {
             title: '¡Éxito!',
             text: '¡Empresa eliminada con éxito!',
             icon: 'success',
-            confirmButtonColor: '#4CAF50'
+            confirmButtonColor: '#4caf50'
           }).then((result) => {
             window.location = '<?php echo generateSecureLink('enter_company'); ?>&page=' + paginaActual;
           });
@@ -401,7 +401,7 @@ var saveCompany = function() {
           title: '¡Éxito!',
           text: '¡Empresa registrada con éxito!',
           icon: 'success',
-          confirmButtonColor: '#4CAF50'
+          confirmButtonColor: '#4caf50'
         }).then((result) => {
           window.location = '<?php echo generateSecureLink('enter_company'); ?>&page=' + paginaActual;
         });

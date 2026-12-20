@@ -297,7 +297,7 @@ var saveInfoUser = function() {
           title: '¡Éxito!',
           html: '¡Información actualizada con éxito! </br> Por motivos de seguridad deberás iniciar sesión nuevamente.',
           icon: 'success',
-          confirmButtonColor: '#4CAF50'
+          confirmButtonColor: '#4caf50'
         }).then((result) => {
           window.location = 'logout.php';
         });
