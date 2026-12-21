@@ -424,7 +424,9 @@ class famesa extends iQuery
     {
         $ship = new ship();
 
-        /* Filtros */
+        // --------------------------------------------------
+        // FILTROS
+        // --------------------------------------------------
         $conditions = ['1'];
         $params = [];
 
@@ -445,13 +447,19 @@ class famesa extends iQuery
 
         $whereClause = 'WHERE ' . implode(' AND ', $conditions);
 
-        $query = "SELECT f.*, sh.*
+        // --------------------------------------------------
+        // CONSULTA
+        // --------------------------------------------------
+        $query = "
+            SELECT f.*, sh.*
             FROM $this->table AS f
             JOIN app_ships AS sh ON sh.ship_id = f.vessel_id
             $whereClause
-            ORDER BY f.counter_vessel ASC";
+            ORDER BY f.counter_vessel ASC
+        ";
 
         $stmt = $this->db->prepare($query);
+
         foreach ($params as $k => $v) {
             $stmt->bindValue($k, $v);
         }
@@ -459,50 +467,85 @@ class famesa extends iQuery
         $stmt->execute();
         $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-        /* Spreadsheet */
-        $spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
-        $sheet = $spreadsheet->getActiveSheet();
+        // --------------------------------------------------
+        // EXCEL
+        // --------------------------------------------------
+        $excel = new FYExcel();
+        $excel->setTitle('Camiones Famesa');
 
-        /* Cabeceras */
+        // --------------------------------------------------
+        // ENCABEZADOS
+        // --------------------------------------------------
         $headers = [
-          'Posición', 'Nave', 'Patente Camión', 'Patente Rampla', 'Guía(s)',
-          'Cant. Maxi Sacos', 'Categoría', 'Entrada Puerto', 'Salida Puerto',
-          'Entrada Depósito', 'Salida Depósito', 'Creado', 'Digitado Por',
+            'Posición',
+            'Nave',
+            'Patente Camión',
+            'Patente Rampla',
+            'Guía(s)',
+            'Cant. Maxi Sacos',
+            'Categoría',
+            'Entrada Puerto',
+            'Salida Puerto',
+            'Entrada Depósito',
+            'Salida Depósito',
+            'Creado',
+            'Digitado Por',
         ];
 
-        $col = 'A';
-        foreach ($headers as $h) {
-            $sheet->setCellValue($col . '1', $h);
-            $col++;
-        }
+        $excel->setHeaders($headers);
+        $excel->setRowHeight(1, 30);
+        $excel->applyStyle('A1:M1', [
+            'font' => [
+                'bold' => true,
+                'color' => ['rgb' => 'FFFFFF'],
+            ],
+            'fill' => [
+                'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
+                'startColor' => ['rgb' => '003152'],
+            ],
+            'alignment' => [
+                'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+                'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+            ],
+        ]);
 
-        /* Datos */
+        // --------------------------------------------------
+        // DATOS
+        // --------------------------------------------------
         $row = 2;
-        var_dump($query);
+
         foreach ($data as $d) {
-            $sheet->setCellValue("A$row", $d[$this->countervessel]);
-            $sheet->setCellValue("B$row", $ship->getVesselName($d['vessel_id']));
-            $sheet->setCellValue("C$row", formatCarPlate($d[$this->carplatetruck]));
-            $sheet->setCellValue("D$row", formatCarPlate($d[$this->carplateramp]));
-            $sheet->setCellValue("E$row", $d[$this->guide]);
-            $sheet->setCellValue("F$row", $d[$this->maxibags]);
-            $sheet->setCellValue("G$row", $d[$this->category]);
-            $sheet->setCellValue("H$row", formatDate($d[$this->arrivaldateport]));
-            $sheet->setCellValue("I$row", formatDate($d[$this->departuredateport]));
-            $sheet->setCellValue("J$row", formatDate($d[$this->arrivaldatedeposit]));
-            $sheet->setCellValue("K$row", formatDate($d[$this->departuredatedeposit]));
-            $sheet->setCellValue("L$row", formatDate($d[$this->created]));
-            $sheet->setCellValue("M$row", $this->findByUser($d[$this->createdby]));
+            $excel->addRow([
+                $d[$this->countervessel],
+                $ship->getVesselName($d['vessel_id']),
+                formatCarPlate($d[$this->carplatetruck]),
+                formatCarPlate($d[$this->carplateramp]),
+                $d[$this->guide],
+                $d[$this->maxibags],
+                $d[$this->category],
+                formatDate($d[$this->arrivaldateport]),
+                formatDate($d[$this->departuredateport]),
+                formatDate($d[$this->arrivaldatedeposit]),
+                formatDate($d[$this->departuredatedeposit]),
+                formatDate($d[$this->created]),
+                $this->findByUser($d[$this->createdby]),
+            ], $row);
+
             $row++;
         }
 
-        /* Descargar */
-        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-        header('Content-Disposition: attachment; filename="Reporte_Camiones_Famesa_' . date('d-m-Y H:i:s') . '.xlsx"');
-        header('Cache-Control: max-age=0');
+        // --------------------------------------------------
+        // FORMATO
+        // --------------------------------------------------
+        $excel->autoSize(range('A', 'M'));
+        $excel->setAutoFilter('A1:M' . max(1, $row - 1));
+        $excel->freezePane('A2');
 
-        $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);
-        $writer->save('php://output');
+        // --------------------------------------------------
+        // DESCARGAR
+        // --------------------------------------------------
+        $filename = 'Reporte_Camiones_Famesa_' . date('d-m-Y_H-i-s');
+        $excel->download($filename);
 
         exit;
     }

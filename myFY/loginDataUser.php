@@ -196,7 +196,7 @@ function e($value)
                             </div>
 
                             <div class="check-result">
-                                <i class="fas fa-check-circle"></i>
+                                <i class="fas fa-check-circle mr-2"></i>
                             </div>
                         </div>
 
@@ -211,7 +211,7 @@ function e($value)
                             </div>
 
                             <div class="check-result">
-                                <i class="fas fa-check-circle"></i>
+                                <i class="fas fa-check-circle mr-2"></i>
                             </div>
                         </div>
 
@@ -369,7 +369,7 @@ function e($value)
 
                     result.classList.remove('pending');
                     result.innerHTML =
-                        '<i class="fas fa-check-circle"></i>';
+                        '<i class="fas fa-check-circle mr-2"></i>';
                 }
 
                 index++;

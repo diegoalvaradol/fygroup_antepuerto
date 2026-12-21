@@ -9,9 +9,6 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-use PhpOffice\PhpSpreadsheet\Spreadsheet;
-use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
-
 class outerPort extends iQuery
 {
     protected string $table = 'app_outer_port';
@@ -991,6 +988,7 @@ class outerPort extends iQuery
     public function tableContainerExcel($nave = '', $patente = '', $guia = '', $division = '', $cliente = '')
     {
         $ship = new ship();
+        $excel = new FYExcel();
 
         $filtros = [];
         $where = "WHERE $this->origin = 1";
@@ -1025,21 +1023,30 @@ class outerPort extends iQuery
         $stmt->execute($filtros);
         $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-        $spreadsheet = new Spreadsheet();
-        $sheet = $spreadsheet->getActiveSheet();
-
-        // headers
         $headers = [
-            'Posición','Nave','Patente','Guía','Contenedor','Sello','Exportador',
-            'Agencia','Pallets','Teléfono','Entrada','Salida','Tiempo de Estadía',
-            'Condición','Booking','Estadía','Observaciones','Creado','Digitado Por',
+            'Posición',
+            'Nave',
+            'Patente',
+            'Guía',
+            'Contenedor',
+            'Sello',
+            'Exportador',
+            'Agencia',
+            'Pallets',
+            'Teléfono',
+            'Entrada',
+            'Salida',
+            'Tiempo de Estadía',
+            'Condición',
+            'Booking',
+            'Estadía',
+            'Observaciones',
+            'Creado',
+            'Digitado Por',
         ];
 
-        $col = 'A';
-        foreach ($headers as $h) {
-            $sheet->setCellValue($col . '1', $h);
-            $col++;
-        }
+        $excel->setTitle('Reporte Contenedores Antepuerto');
+        $excel->setHeaders($headers);
 
         $row = 2;
         $totalPallets = 0;
@@ -1064,7 +1071,7 @@ class outerPort extends iQuery
                 $stayTime = "{$days}d {$hours}h {$minutes}m";
             }
 
-            $sheet->fromArray([
+            $excel->addRow([
                 $data[$this->countervessel],
                 $ship->getVesselName($data[$this->vessel]),
                 formatCarPlate($data[$this->carplate]),
@@ -1084,7 +1091,7 @@ class outerPort extends iQuery
                 $data[$this->observations],
                 $created,
                 $this->findByUser($data[$this->createdby]),
-            ], null, "A{$row}");
+            ], $row);
 
             $totalPallets += (int) $data[$this->pallets];
             $totalRegistros++;
@@ -1092,26 +1099,13 @@ class outerPort extends iQuery
         }
 
         // totales
-        $sheet->setCellValue("A{$row}", 'Totales');
-        $sheet->setCellValue("I{$row}", $totalPallets);
-        $sheet->setCellValue("J{$row}", "Registros: {$totalRegistros}");
+        $excel->setCell("A{$row}", 'Totales');
+        $excel->setCell("I{$row}", number_format($totalPallets, 0, ',', '.'));
+        $excel->setCell("J{$row}", 'Camiones: ' . number_format($totalRegistros, 0, ',', '.'));
 
-        // autofiltro
-        $sheet->setAutoFilter('A1:S1');
-
-        // autosize columnas
-        foreach (range('A', 'S') as $c) {
-            $sheet->getColumnDimension($c)->setAutoSize(true);
-        }
-
-        // descarga
-        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-        header('Content-Disposition: attachment;filename="Reporte_Contenedores_Antepuerto_' . date('d-m-Y H:i:s') . '.xlsx"');
-        header('Cache-Control: max-age=0');
-
-        $spreadsheet->getActiveSheet()->setTitle('Reporte_Contenedores_Antepuerto');
-        $writer = new Xlsx($spreadsheet);
-        $writer->save('php://output');
+        $excel->setAutoFilter('A1:S1');
+        $excel->autoSize(range('A', 'S'));
+        $excel->download('Reporte_Contenedores_Antepuerto_' . date('d-m-Y_H-i-s'));
 
         exit;
     }
@@ -1383,6 +1377,7 @@ class outerPort extends iQuery
     public function tableThermoExcel($nave = '', $patente = '', $guia = '', $division = '', $cliente = '')
     {
         $ship = new ship();
+        $excel = new FYExcel();
 
         $filtros = [];
         $where = "WHERE $this->origin = 2";
@@ -1417,21 +1412,27 @@ class outerPort extends iQuery
         $stmt->execute($filtros);
         $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-        $spreadsheet = new Spreadsheet();
-        $sheet = $spreadsheet->getActiveSheet();
-
-        // headers
         $headers = [
-            'Posición','Nave','Patente','Guía','Exportador','Pallets','Teléfono',
-            'Entrada','Salida','Tiempo de Estadía','Condición','Booking',
-            'Estadía','Observaciones','Creado','Digitado Por',
+            'Posición',
+            'Nave',
+            'Patente',
+            'Guía',
+            'Exportador',
+            'Pallets',
+            'Teléfono',
+            'Entrada',
+            'Salida',
+            'Tiempo de Estadía',
+            'Condición',
+            'Booking',
+            'Estadía',
+            'Observaciones',
+            'Creado',
+            'Digitado Por',
         ];
 
-        $col = 'A';
-        foreach ($headers as $h) {
-            $sheet->setCellValue($col . '1', $h);
-            $col++;
-        }
+        $excel->setTitle('Reporte Thermos Antepuerto');
+        $excel->setHeaders($headers);
 
         $row = 2;
         $totalPallets = 0;
@@ -1456,7 +1457,7 @@ class outerPort extends iQuery
                 $stayTime = "{$days}d {$hours}h {$minutes}m";
             }
 
-            $sheet->fromArray([
+            $excel->addRow([
                 $data[$this->countervessel],
                 $ship->getVesselName($data[$this->vessel]),
                 formatCarPlate($data[$this->carplate]),
@@ -1473,7 +1474,7 @@ class outerPort extends iQuery
                 $data[$this->observations],
                 $created,
                 $this->findByUser($data[$this->createdby]),
-            ], null, "A{$row}");
+            ], $row);
 
             $totalPallets += (int) $data[$this->pallets];
             $totalRegistros++;
@@ -1481,26 +1482,13 @@ class outerPort extends iQuery
         }
 
         // totales
-        $sheet->setCellValue("A{$row}", 'Totales');
-        $sheet->setCellValue("F{$row}", $totalPallets);
-        $sheet->setCellValue("G{$row}", "Registros: {$totalRegistros}");
+        $excel->setCell("A{$row}", 'Totales');
+        $excel->setCell("F{$row}", number_format($totalPallets, 0, ',', '.'));
+        $excel->setCell("G{$row}", 'Camiones: ' . number_format($totalRegistros, 0, ',', '.'));
 
-        // autofiltro
-        $sheet->setAutoFilter('A1:P1');
-
-        // autosize columnas
-        foreach (range('A', 'P') as $c) {
-            $sheet->getColumnDimension($c)->setAutoSize(true);
-        }
-
-        // descarga
-        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-        header('Content-Disposition: attachment; filename="Reporte_Thermos_Antepuerto_' . date('d-m-Y H:i:s') . '.xlsx"');
-        header('Cache-Control: max-age=0');
-
-        $spreadsheet->getActiveSheet()->setTitle('Reporte_Thermos_Antepuerto');
-        $writer = new Xlsx($spreadsheet);
-        $writer->save('php://output');
+        $excel->setAutoFilter('A1:P1');
+        $excel->autoSize(range('A', 'P'));
+        $excel->download('Reporte_Thermos_Antepuerto_' . date('d-m-Y_H-i-s'));
 
         exit;
     }
@@ -1757,6 +1745,7 @@ class outerPort extends iQuery
     public function shipReportExcel($nave = '', $tipo = '', $desde = '', $hasta = '')
     {
         $ship = new ship();
+        $excel = new FYExcel();
 
         $filtros = [];
         $where = 'WHERE 1';
@@ -1790,21 +1779,26 @@ class outerPort extends iQuery
         $stmt->execute($filtros);
         $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-        $spreadsheet = new Spreadsheet();
-        $sheet = $spreadsheet->getActiveSheet();
-
-        // headers
         $headers = [
-            'Posición','Nave','Patente','Guía','Exportador','Pallets',
-            'Entrada','Salida','Tiempo de Estadía','Condición','Booking',
-            'Estadía','Observaciones','Creado','Digitado Por',
+            'Posición',
+            'Nave',
+            'Patente',
+            'Guía',
+            'Exportador',
+            'Pallets',
+            'Entrada',
+            'Salida',
+            'Tiempo de Estadía',
+            'Condición',
+            'Booking',
+            'Estadía',
+            'Observaciones',
+            'Creado',
+            'Digitado Por',
         ];
 
-        $col = 'A';
-        foreach ($headers as $h) {
-            $sheet->setCellValue($col . '1', $h);
-            $col++;
-        }
+        $excel->setTitle('Reporte de Naves');
+        $excel->setHeaders($headers);
 
         $row = 2;
         $totalPallets = 0;
@@ -1829,23 +1823,23 @@ class outerPort extends iQuery
                 $stayTime = "{$days}d {$hours}h {$minutes}m";
             }
 
-            $sheet->fromArray([
-                $data[$this->countervessel],
-                $ship->getVesselName($data[$this->vessel]),
-                formatCarPlate($data[$this->carplate]),
-                $data[$this->guide],
-                $data[$this->exporter],
-                $data[$this->pallets],
-                $arrival,
-                $departure,
-                $stayTime,
-                $data[$this->comodity],
-                $data[$this->booking],
-                $data[$this->stay],
-                $data[$this->observations],
-                $created,
-                $this->findByUser($data[$this->createdby]),
-            ], null, "A{$row}");
+            $excel->addRow([
+               $data[$this->countervessel],
+               $ship->getVesselName($data[$this->vessel]),
+               formatCarPlate($data[$this->carplate]),
+               $data[$this->guide],
+               $data[$this->exporter],
+               $data[$this->pallets],
+               $arrival,
+               $departure,
+               $stayTime,
+               $data[$this->comodity],
+               $data[$this->booking],
+               $data[$this->stay],
+               $data[$this->observations],
+               $created,
+               $this->findByUser($data[$this->createdby]),
+            ], $row);
 
             $totalPallets += (int) $data[$this->pallets];
             $totalRegistros++;
@@ -1853,26 +1847,13 @@ class outerPort extends iQuery
         }
 
         // totales
-        $sheet->setCellValue("A{$row}", 'Totales');
-        $sheet->setCellValue("F{$row}", $totalPallets);
-        $sheet->setCellValue("G{$row}", "Registros: {$totalRegistros}");
+        $excel->setCell("A{$row}", 'Totales');
+        $excel->setCell("F{$row}", number_format($totalPallets, 0, ',', '.'));
+        $excel->setCell("G{$row}", 'Camiones: ' . number_format($totalRegistros, 0, ',', '.'));
 
-        // autofiltro
-        $sheet->setAutoFilter('A1:O1');
-
-        // autosize columnas
-        foreach (range('A', 'O') as $c) {
-            $sheet->getColumnDimension($c)->setAutoSize(true);
-        }
-
-        // descarga
-        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-        header('Content-Disposition: attachment;filename="Reporte_de_Naves_' . date('d-m-Y H:i:s') . '.xlsx"');
-        header('Cache-Control: max-age=0');
-
-        $spreadsheet->getActiveSheet()->setTitle('Reporte_de_Naves');
-        $writer = new Xlsx($spreadsheet);
-        $writer->save('php://output');
+        $excel->setAutoFilter('A1:O1');
+        $excel->autoSize(range('A', 'O'));
+        $excel->download('Reporte_de_Naves_' . date('d-m-Y_H-i-s'));
 
         exit;
     }
@@ -2383,6 +2364,7 @@ class outerPort extends iQuery
     {
         $ship = new ship();
         $port = new port();
+        $excel = new FYExcel();
         $arrayShifts = get::arrayShifts();
         $shiftName = $arrayShifts[$shifts] ?? 'Turno';
 
@@ -2423,20 +2405,30 @@ class outerPort extends iQuery
             'fin2' => $finDatetime,
         ]);
 
-        $spreadsheet = new Spreadsheet();
-        $sheet = $spreadsheet->getActiveSheet();
-
         // headers
         $headers = [
-            '#','Estado','Origen','Patente','N° Guia','Contenedor','Sello',
-            'Exportador','Agencia','Pallets','Nave','Linea','POL','POD',
-            'Entrada','Salida','Estadía','Ingresado Por',
+            '#',
+            'Estado',
+            'Origen',
+            'Patente',
+            'N° Guia',
+            'Contenedor',
+            'Sello',
+            'Exportador',
+            'Agencia',
+            'Pallets',
+            'Nave',
+            'Linea',
+            'POL',
+            'POD',
+            'Entrada',
+            'Salida',
+            'Estadía',
+            'Ingresado Por',
         ];
 
-        foreach ($headers as $h) {
-            $sheet->setCellValue($col . '1', $h);
-            $col++;
-        }
+        $excel->setTitle('Reporte Turnos Antepuerto');
+        $excel->setHeaders($headers);
 
         if ($list->length()) {
             $totalPallets = $totalCamiones = 0;
@@ -2467,7 +2459,7 @@ class outerPort extends iQuery
 
                 $status = ($data[$this->arrivaldate] && !$data[$this->departuredate]) ? 'Ingreso' : 'Egreso';
 
-                $sheet->fromArray([
+                $excel->addRow([
                     $data[$this->countervessel],
                     $status,
                     $originText,
@@ -2486,37 +2478,24 @@ class outerPort extends iQuery
                     $departure,
                     $stayTime,
                     $this->findByUser($data[$this->createdby]),
-                ], null, "A{$row}");
+                ], $row);
 
                 $totalPallets += (int) $data[$this->pallets];
                 $totalCamiones++;
                 $row++;
             }
 
-            // totales
-            $sheet->setCellValue("A{$row}", 'Totales');
-            $sheet->setCellValue("J{$row}", number_format($totalPallets, 0, ',', '.'));
-            $sheet->setCellValue("K{$row}", 'Camiones: ' . number_format($totalCamiones, 0, ',', '.'));
+            // Totales
+            $excel->setCell("A{$row}", 'Totales');
+            $excel->setCell("J{$row}", number_format($totalPallets, 0, ',', '.'));
+            $excel->setCell("K{$row}", 'Camiones: ' . number_format($totalCamiones, 0, ',', '.'));
         } else {
-            $sheet->setCellValue('A2', 'Sin resultados');
+            $excel->setCell('A2', 'Sin resultados');
         }
 
-        // auto filtro (clave)
-        $sheet->setAutoFilter('A1:R1');
-
-        // autosize columnas
-        foreach (range('A', 'R') as $c) {
-            $sheet->getColumnDimension($c)->setAutoSize(true);
-        }
-
-        // header descarga
-        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-        header('Content-Disposition: attachment;filename="Reporte_Antepuerto_' . $shiftName . '_' . date('d-m-Y H:i:s') . '.xlsx"');
-        header('Cache-Control: max-age=0');
-
-        $spreadsheet->getActiveSheet()->setTitle('Reporte_Antepuerto_' . $shiftName);
-        $writer = new Xlsx($spreadsheet);
-        $writer->save('php://output');
+        $excel->setAutoFilter('A1:R1');
+        $excel->autoSize(range('A', 'R'));
+        $excel->download('Reporte_Turnos_Antepuerto_' . date('d-m-Y_H-i-s'));
 
         exit;
     }
@@ -3167,6 +3146,11 @@ class outerPort extends iQuery
 
     public function seasonsReportExcel($inicio, $fin, $season, $label)
     {
+        $excel = new FYExcel();
+
+        // --------------------------------------------------
+        // CONSULTA
+        // --------------------------------------------------
         $seasonClause = '';
 
         if ($season === 'citrus') {
@@ -3177,7 +3161,7 @@ class outerPort extends iQuery
             SELECT
                 COUNT($this->id) AS total_camiones,
                 COALESCE(SUM($this->pallets), 0) AS total_pallets,
-                SUM(
+                COALESCE(SUM(
                     CASE
                         WHEN $this->container IS NOT NULL
                             AND TRIM($this->container) <> ''
@@ -3185,7 +3169,7 @@ class outerPort extends iQuery
                         THEN 1
                         ELSE 0
                     END
-                ) AS total_contenedores
+                ), 0) AS total_contenedores
             FROM $this->table
             WHERE arrival_date BETWEEN :inicio AND :fin
             $seasonClause
@@ -3196,9 +3180,14 @@ class outerPort extends iQuery
             'fin' => $fin,
         ]);
 
-        $spreadsheet = new Spreadsheet();
-        $sheet = $spreadsheet->getActiveSheet();
+        // --------------------------------------------------
+        // CONFIGURACIÓN
+        // --------------------------------------------------
+        $excel->setTitle('Reporte de Temporada');
 
+        // --------------------------------------------------
+        // ENCABEZADOS
+        // --------------------------------------------------
         $headers = [
             'Temporada',
             'Total Camiones',
@@ -3206,53 +3195,104 @@ class outerPort extends iQuery
             'Total Contenedores',
         ];
 
-        $sheet->fromArray($headers, null, 'A1');
+        $excel->setHeaders($headers, 1);
+        $excel->setRowHeight(1, 30);
 
-        $totalCamiones = $list['total_camiones'] > 0 ? number_format((int) $list['total_camiones'], 0, ',', '.') : 0 ;
-        $totalPallets = $list['total_pallets'] > 0 ? number_format((int) $list['total_pallets'], 0, ',', '.') : 0 ;
-        $totalContenedores = $list['total_contenedores'] > 0 ? number_format((int) $list['total_contenedores'], 0, ',', '.') : 0 ;
+        $excel->applyStyle('A1:D1', [
+            'font' => [
+                'bold' => true,
+                'size' => 11,
+                'color' => ['rgb' => 'FFFFFF'],
+            ],
+            'fill' => [
+                'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
+                'startColor' => ['rgb' => '003152'],
+            ],
+            'alignment' => [
+                'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+                'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+            ],
+        ]);
 
-        $sheet->fromArray([
+        // --------------------------------------------------
+        // DATOS
+        // --------------------------------------------------
+        $totalCamiones = (int) ($list['total_camiones'] ?? 0);
+        $totalPallets = (int) ($list['total_pallets'] ?? 0);
+        $totalContenedores = (int) ($list['total_contenedores'] ?? 0);
+
+        $excel->addRow([
             $label,
             $totalCamiones,
             $totalPallets,
             $totalContenedores,
-        ], null, 'A2');
+        ], 2);
 
-        $sheet->setAutoFilter('A1:D1');
+        // --------------------------------------------------
+        // FORMATO
+        // --------------------------------------------------
+        $excel->applyStyle('B2:D2', [
+            'numberFormat' => [
+                'formatCode' => '#,##0',
+            ],
+        ]);
 
-        foreach (range('A', 'D') as $column) {
-            $sheet->getColumnDimension($column)->setAutoSize(true);
-        }
+        $excel->autoSize(range('A', 'D'));
+        $excel->setAutoFilter('A1:D2');
+        $excel->freezePane('A2');
 
+        // --------------------------------------------------
+        // DESCARGAR
+        // --------------------------------------------------
         $safeLabel = preg_replace('/[^A-Za-z0-9_-]/', '_', $label);
-        $fileName = 'Reporte_Temporada_' . $safeLabel . '_' . date('Y-m-d_H-i-s') . '.xlsx';
-
-        $sheet->setTitle('Reporte Temporada');
-
-        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-        header('Content-Disposition: attachment; filename="' . $fileName . '"');
-        header('Cache-Control: max-age=0');
-
-        (new Xlsx($spreadsheet))->save('php://output');
+        $filename = 'Reporte_Temporada_' . $safeLabel . '_' . date('Y-m-d_H-i-s');
+        $excel->download($filename);
 
         exit;
     }
 
     public function seasonsReportExcelAll()
     {
+        $excel = new FYExcel();
         $periods = get::arraySeasons();
 
-        $spreadsheet = new Spreadsheet();
-        $sheet = $spreadsheet->getActiveSheet();
+        // --------------------------------------------------
+        // CONFIGURACIÓN
+        // --------------------------------------------------
+        $excel->setTitle('Reporte de Temporadas');
 
-        $sheet->fromArray([
+        // --------------------------------------------------
+        // ENCABEZADOS
+        // --------------------------------------------------
+        $headers = [
             'Temporada',
             'Total Camiones',
             'Total Pallets',
             'Total Contenedores',
-        ], null, 'A1');
+        ];
 
+        $excel->setHeaders($headers, 1);
+        $excel->setRowHeight(1, 30);
+
+        $excel->applyStyle('A1:D1', [
+            'font' => [
+                'bold' => true,
+                'size' => 11,
+                'color' => ['rgb' => 'FFFFFF'],
+            ],
+            'fill' => [
+                'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
+                'startColor' => ['rgb' => '003152'],
+            ],
+            'alignment' => [
+                'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+                'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+            ],
+        ]);
+
+        // --------------------------------------------------
+        // REGISTROS
+        // --------------------------------------------------
         $row = 2;
         $totalCamiones = 0;
         $totalPallets = 0;
@@ -3265,7 +3305,7 @@ class outerPort extends iQuery
                 SELECT
                     COUNT($this->id) AS total_camiones,
                     COALESCE(SUM($this->pallets), 0) AS total_pallets,
-                    SUM(
+                    COALESCE(SUM(
                         CASE
                             WHEN $this->container IS NOT NULL
                                 AND TRIM($this->container) <> ''
@@ -3273,23 +3313,27 @@ class outerPort extends iQuery
                             THEN 1
                             ELSE 0
                         END
-                    ) AS total_contenedores
+                    ), 0) AS total_contenedores
                 FROM $this->table
                 WHERE arrival_date BETWEEN :inicio AND :fin
                 $seasonClause
             ";
 
-            $list = parent::getFirstMember($sql, ['inicio' => $period['start'], 'fin' => $period['end'],]);
+            $list = parent::getFirstMember($sql, [
+                'inicio' => $period['start'],
+                'fin' => $period['end'],
+            ]);
+
             $camiones = (int) ($list['total_camiones'] ?? 0);
             $pallets = (int) ($list['total_pallets'] ?? 0);
             $contenedores = (int) ($list['total_contenedores'] ?? 0);
 
-            $sheet->fromArray([
+            $excel->addRow([
                 $period['label'],
                 $camiones,
                 $pallets,
                 $contenedores,
-            ], null, "A{$row}");
+            ], $row);
 
             $totalCamiones += $camiones;
             $totalPallets += $pallets;
@@ -3298,32 +3342,51 @@ class outerPort extends iQuery
             $row++;
         }
 
-        $sheet->fromArray([
-            'Totales',
+        // --------------------------------------------------
+        // TOTALES GENERALES
+        // --------------------------------------------------
+        $excel->addRow([
+            'TOTALES GENERALES',
             $totalCamiones,
             $totalPallets,
             $totalContenedores,
-        ], null, "A{$row}");
+        ], $row);
 
-        $sheet->getStyle("A{$row}:D{$row}")
-            ->getFont()
-            ->setBold(true);
+        $excel->setBold("A{$row}:D{$row}")
+              ->setFontSize("A{$row}:D{$row}", 11)
+              ->setFontColor("A{$row}:D{$row}", '003152');
 
-        $sheet->setAutoFilter('A1:D1');
+        $excel->applyStyle("A{$row}:D{$row}", [
+            'fill' => [
+                'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
+                'startColor' => ['rgb' => 'E5EDF4'],
+            ],
+        ]);
 
-        foreach (range('A', 'D') as $column) {
-            $sheet->getColumnDimension($column)->setAutoSize(true);
+        // --------------------------------------------------
+        // FORMATO NUMÉRICO
+        // --------------------------------------------------
+        if ($row >= 2) {
+            $excel->applyStyle("B2:D{$row}", [
+                'numberFormat' => [
+                    'formatCode' => '#,##0',
+                ],
+            ]);
         }
 
-        $sheet->setTitle('Todas las temporadas');
+        // --------------------------------------------------
+        // CONFIGURACIÓN FINAL
+        // --------------------------------------------------
+        $excel->autoSize(range('A', 'D'));
+        $excel->setAutoFilter('A1:D' . max(1, $row - 1));
+        $excel->freezePane('A2');
 
-        $fileName = 'Reporte_Todas_Temporadas_' . date('Y-m-d_H-i-s') . '.xlsx';
+        // --------------------------------------------------
+        // DESCARGAR
+        // --------------------------------------------------
+        $filename = 'Reporte_Todas_Temporadas_' . date('Y-m-d_H-i-s');
+        $excel->download($filename);
 
-        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-        header('Content-Disposition: attachment; filename="' . $fileName . '"');
-        header('Cache-Control: max-age=0');
-
-        (new Xlsx($spreadsheet))->save('php://output');
         exit;
     }
 
@@ -3334,15 +3397,20 @@ class outerPort extends iQuery
      */
     private function exportTrucksPerWeekExcel(array $data, string $filename)
     {
-        $spreadsheet = new Spreadsheet();
-        $sheet = $spreadsheet->getActiveSheet();
-        $sheet->setTitle('Camiones por semana');
+        $excel = new FYExcel();
+        // --------------------------------------------------
+        // CONFIGURACIÓN
+        // --------------------------------------------------
+        $excel->setTitle('Camiones por semana');
 
-        // Título
-        $sheet->setCellValue('A1', 'REPORTE DE CAMIONES POR SEMANA');
-        $sheet->mergeCells('A1:E1');
+        // --------------------------------------------------
+        // TÍTULO PRINCIPAL
+        // --------------------------------------------------
+        $excel->setCell('A1', 'REPORTE DE CAMIONES POR SEMANA')
+              ->mergeCells('A1:E1')
+              ->setRowHeight(1, 30);
 
-        $sheet->getStyle('A1:E1')->applyFromArray([
+        $excel->applyStyle('A1:E1', [
             'font' => [
                 'bold' => true,
                 'size' => 16,
@@ -3358,9 +3426,9 @@ class outerPort extends iQuery
             ],
         ]);
 
-        $sheet->getRowDimension(1)->setRowHeight(30);
-
-        // Encabezados
+        // --------------------------------------------------
+        // ENCABEZADOS
+        // --------------------------------------------------
         $headers = [
             'Semana',
             'Período',
@@ -3369,9 +3437,9 @@ class outerPort extends iQuery
             'Total Contenedores',
         ];
 
-        $sheet->fromArray($headers, null, 'A3');
+        $excel->setHeaders($headers, 3);
 
-        $sheet->getStyle('A3:E3')->applyFromArray([
+        $excel->applyStyle('A3:E3', [
             'font' => [
                 'bold' => true,
                 'color' => ['rgb' => 'FFFFFF'],
@@ -3382,9 +3450,15 @@ class outerPort extends iQuery
             ],
             'alignment' => [
                 'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+                'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
             ],
         ]);
 
+        $excel->setRowHeight(3, 25);
+
+        // --------------------------------------------------
+        // REGISTROS
+        // --------------------------------------------------
         $row = 4;
 
         $totalCamiones = 0;
@@ -3402,11 +3476,13 @@ class outerPort extends iQuery
             $fechaInicio = date('d/m/Y', strtotime($item['fecha_inicio']));
             $fechaFin = date('d/m/Y', strtotime($item['fecha_fin']));
 
-            $sheet->setCellValue("A{$row}", "Semana {$semana} / {$anio}");
-            $sheet->setCellValue("B{$row}", "{$fechaInicio} - {$fechaFin}");
-            $sheet->setCellValue("C{$row}", $camiones);
-            $sheet->setCellValue("D{$row}", $pallets);
-            $sheet->setCellValue("E{$row}", $contenedores);
+            $excel->addRow([
+                "Semana {$semana} / {$anio}",
+                "{$fechaInicio} - {$fechaFin}",
+                $camiones,
+                $pallets,
+                $contenedores,
+            ], $row);
 
             $totalCamiones += $camiones;
             $totalPallets += $pallets;
@@ -3415,29 +3491,39 @@ class outerPort extends iQuery
             $row++;
         }
 
-        // Totales
-        $sheet->setCellValue("A{$row}", 'TOTAL GENERAL');
-        $sheet->mergeCells("A{$row}:B{$row}");
+        // --------------------------------------------------
+        // TOTALES
+        // --------------------------------------------------
+        $excel->setCell("A{$row}", 'TOTAL GENERAL')
+              ->mergeCells("A{$row}:B{$row}");
 
-        $sheet->setCellValue("C{$row}", $totalCamiones);
-        $sheet->setCellValue("D{$row}", $totalPallets);
-        $sheet->setCellValue("E{$row}", $totalContenedores);
+        $excel->setCell("C{$row}", $totalCamiones);
+        $excel->setCell("D{$row}", $totalPallets);
+        $excel->setCell("E{$row}", $totalContenedores);
 
-        $sheet->getStyle("A{$row}:E{$row}")->applyFromArray([
-            'font' => ['bold' => true],
+        $excel->applyStyle("A{$row}:E{$row}", [
+            'font' => [
+                'bold' => true,
+            ],
             'fill' => [
                 'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
                 'startColor' => ['rgb' => 'E5EDF4'],
             ],
         ]);
 
-        // Formato de números
-        $sheet->getStyle("C4:E{$row}")
-            ->getNumberFormat()
-            ->setFormatCode('#,##0');
+        // --------------------------------------------------
+        // FORMATO DE NÚMEROS
+        // --------------------------------------------------
+        $excel->applyStyle("C4:E{$row}", [
+            'numberFormat' => [
+                'formatCode' => '#,##0',
+            ],
+        ]);
 
-        // Bordes
-        $sheet->getStyle("A3:E{$row}")->applyFromArray([
+        // --------------------------------------------------
+        // BORDES
+        // --------------------------------------------------
+        $excel->applyStyle("A3:E{$row}", [
             'borders' => [
                 'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
@@ -3446,31 +3532,22 @@ class outerPort extends iQuery
             ],
         ]);
 
-        // Ancho automático
-        foreach (range('A', 'E') as $column) {
-            $sheet->getColumnDimension($column)->setAutoSize(true);
-        }
+        // --------------------------------------------------
+        // CONFIGURACIÓN FINAL
+        // --------------------------------------------------
+        $excel->autoSize(range('A', 'E'));
 
-        // Filtros
         if ($row > 4) {
-            $sheet->setAutoFilter('A3:E' . ($row - 1));
+            $excel->setAutoFilter('A3:E' . ($row - 1));
         }
 
-        $sheet->freezePane('A4');
+        $excel->freezePane('A4');
 
-        // Descargar
-        if (ob_get_length()) {
-            ob_end_clean();
-        }
+        // --------------------------------------------------
+        // DESCARGAR
+        // --------------------------------------------------
+        $excel->download($filename);
 
-        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-        header('Content-Disposition: attachment;filename="' . $filename . '.xlsx"');
-        header('Cache-Control: max-age=0');
-
-        $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);
-        $writer->save('php://output');
-
-        $spreadsheet->disconnectWorksheets();
         exit;
     }
 

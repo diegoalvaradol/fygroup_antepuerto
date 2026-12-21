@@ -150,7 +150,7 @@ if (!$admin) {
                                                     <input type="hidden" name="run_employee" id="run_employee">
                                                     <div class="d-flex align-items-center">
                                                         <div class="form-control bg-light" id="detail-run">-</div>
-                                                        <i class="fas fa-check-circle fa-xl text-success ml-2" title="Verificado"></i>
+                                                        <i class="fas fa-check-circle mr-2 fa-xl text-success ml-2" title="Verificado"></i>
                                                     </div>
                                                 </div>
                                             </div>
@@ -334,7 +334,7 @@ if (!$admin) {
                                             </div>
 
                                             <button id="loadBtn" type="button" class="btn btn-primary btn-sm btn-user" onclick="saveNewContract()">
-                                                <span id="loadBtnText"><i class="fas fa-check-circle"></i>Generar</span>
+                                                <span id="loadBtnText"><i class="fas fa-check-circle mr-2"></i>Generar</span>
                                                 <span id="loadBtnSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
                                             </button>
                                             <button type="reset" class='btn btn-warning btn-sm btn-user' onclick='location.href=window.location.href'><i class='fas fa-eraser'></i>Limpiar</button>
@@ -612,7 +612,7 @@ var saveNewContract = function () {
     // ==========================================
     complete: function () {
       btn.prop('disabled', false);
-      $('#loadBtnText').html('<i class="fas fa-check-circle"></i>Generar');
+      $('#loadBtnText').html('<i class="fas fa-check-circle mr-2"></i>Generar');
       $('#loadBtnSpinner').addClass('d-none');
     }
   });

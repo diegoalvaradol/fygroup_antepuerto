@@ -226,7 +226,7 @@ foreach ($services as $service) {
                                         <?php foreach ($cfg->getSecurityStatus() as $k => $v): ?>
                                             <div class="d-flex justify-content-between border-bottom py-2">
                                                 <strong><?= $k ?></strong>
-                                                <span><?= $v ? '<i class="fas fa-check-circle fa-lg text-success"></i>' : '<i class="fas fa-times-circle fa-lg text-danger"></i>' ?></span>
+                                                <span><?= $v ? '<i class="fas fa-check-circle mr-2 fa-lg text-success"></i>' : '<i class="fas fa-times-circle fa-lg text-danger"></i>' ?></span>
                                             </div>
                                         <?php endforeach; ?>
                                     </div>

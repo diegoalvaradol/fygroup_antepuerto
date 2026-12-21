@@ -119,7 +119,7 @@ if (!$admin) {
             <input type="hidden" id="userRun" name="userRun">
             <input type="hidden" name="page" value="<?php echo $paginaActual; ?>">
 
-            <button type="button" class="btn btn-success btn-sm" onclick="saveChanges()"><i class='fas fa-check-circle'></i> Guardar</button>
+            <button type="button" class="btn btn-success btn-sm" onclick="saveChanges()"><i class='fas fa-check-circle mr-2'></i> Guardar</button>
             <button type="button" class="btn btn-danger btn-sm" onclick="closeModal()">Cancelar</button>
         </form>
     </div>
@@ -200,7 +200,7 @@ if (!$admin) {
             </div>
 
             <input type="hidden" name="page" value="<?php echo $paginaActual; ?>">
-            <button type="button" class="btn btn-success btn-sm" onclick="saveNewUser()"><i class='fas fa-check-circle'></i> Guardar</button>
+            <button type="button" class="btn btn-success btn-sm" onclick="saveNewUser()"><i class='fas fa-check-circle mr-2'></i> Guardar</button>
             <button type="button" class="btn btn-danger btn-sm" onclick="closeModalNewUser()">Cancelar</button>
         </form>
     </div>

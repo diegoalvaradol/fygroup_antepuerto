@@ -289,7 +289,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                             </div>
                                         <?php endforeach; ?>
 
-                                        <button type="submit" class="btn btn-primary btn-sm btn-user"><i class="fas fa-check-circle"></i>Guardar</button>
+                                        <button type="submit" class="btn btn-primary btn-sm btn-user"><i class="fas fa-check-circle mr-2"></i>Guardar</button>
                                         <button type="reset" class='btn btn-warning btn-sm btn-user' onclick='location.href=window.location.href'><i class='fas fa-eraser'></i>Limpiar</button>
                                     </form>
                                 </div>

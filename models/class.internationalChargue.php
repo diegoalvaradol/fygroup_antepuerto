@@ -309,6 +309,9 @@ class internationalChargue extends iQuery
     {
         $ship = new ship();
 
+        // --------------------------------------------------
+        // FILTROS
+        // --------------------------------------------------
         $filtros = [];
         $where = 'WHERE 1';
 
@@ -327,54 +330,105 @@ class internationalChargue extends iQuery
             $filtros[] = "%$guia%";
         }
 
-        $query = "SELECT * FROM $this->table AS p JOIN app_ships AS sh ON sh.ship_id = p.vessel_id $where AND sh.finished = 0 ORDER BY p.counter_vessel ASC, p.vessel_id ASC";
+        // --------------------------------------------------
+        // CONSULTA
+        // --------------------------------------------------
+        $query = "
+            SELECT *
+            FROM $this->table AS p
+            JOIN app_ships AS sh ON sh.ship_id = p.vessel_id
+            $where
+            AND sh.finished = 0
+            ORDER BY p.counter_vessel ASC, p.vessel_id ASC
+        ";
+
         $stmt = $this->db->prepare($query);
         $stmt->execute($filtros);
+
         $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-        $spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
-        $sheet = $spreadsheet->getActiveSheet();
-        $sheet->setTitle('Listado de Termos');
+        // --------------------------------------------------
+        // EXCEL
+        // --------------------------------------------------
+        $excel = new FYExcel();
+        $excel->setTitle('Listado de Termos');
 
-        // Encabezados
-        $headers = ['Posición', 'Nave', 'Patente', 'Guía', 'Contenedor', 'Sello', 'Exportador', 'Pallets', 'Conductor', 'Teléfono', 'Creado', 'Digitado Por'];
-        $col = 'A';
-        foreach ($headers as $header) {
-            $sheet->setCellValue($col . '1', $header);
-            $col++;
-        }
+        // --------------------------------------------------
+        // ENCABEZADOS
+        // --------------------------------------------------
+        $headers = [
+            'Posición',
+            'Nave',
+            'Patente',
+            'Guía',
+            'Contenedor',
+            'Sello',
+            'Exportador',
+            'Pallets',
+            'Conductor',
+            'Teléfono',
+            'Creado',
+            'Digitado Por',
+        ];
 
-        // Cuerpo
+        $excel->setHeaders($headers);
+        $excel->setRowHeight(1, 25);
+        $excel->applyStyle('A1:L1', [
+            'font' => [
+                'bold' => true,
+                'color' => ['rgb' => 'FFFFFF'],
+            ],
+            'fill' => [
+                'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
+                'startColor' => ['rgb' => '003152'],
+            ],
+            'alignment' => [
+                'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+                'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+            ],
+        ]);
+
+        // --------------------------------------------------
+        // CUERPO
+        // --------------------------------------------------
         $row = 2;
+
         foreach ($result as $data) {
             $createdTime = new DateTime($data[$this->created]);
             $created = $createdTime->format('d-m-Y H:i');
 
-            $sheet->fromArray([
-              $data[$this->countervessel],
-              $ship->getVesselName($data[$this->vessel]),
-              $data[$this->carplate],
-              $data[$this->guide],
-              $data[$this->container],
-              $data[$this->seal],
-              $data[$this->exporter],
-              $data[$this->pallets],
-              $data[$this->namedriver],
-              $data[$this->cellphonedriver],
-              $created,
-              $this->findByUser($data[$this->digitedby]),
-            ], null, 'A' . $row);
+            $excel->addRow([
+                $data[$this->countervessel],
+                $ship->getVesselName($data[$this->vessel]),
+                $data[$this->carplate],
+                $data[$this->guide],
+                $data[$this->container],
+                $data[$this->seal],
+                $data[$this->exporter],
+                $data[$this->pallets],
+                $data[$this->namedriver],
+                $data[$this->cellphonedriver],
+                $created,
+                $this->findByUser($data[$this->digitedby]),
+            ], $row);
 
             $row++;
         }
 
-        // Enviar headers
-        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-        header('Content-Disposition: attachment; filename="Reporte_de_Carga_Internacional_' . date('d-m-Y H:i:s') . '.xlsx"');
-        header('Cache-Control: max-age=0');
+        // --------------------------------------------------
+        // FORMATO
+        // --------------------------------------------------
+        $excel->autoSize(range('A', 'L'));
+        $excel->setAutoFilter('A1:L' . max(1, $row - 1));
+        $excel->freezePane('A2');
 
-        $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);
-        $writer->save('php://output');
+        // --------------------------------------------------
+        // DESCARGAR
+        // --------------------------------------------------
+        $filename = 'Reporte_de_Carga_Internacional_' . date('d-m-Y_H-i-s');
+
+        $excel->download($filename);
+
         exit;
     }
 
