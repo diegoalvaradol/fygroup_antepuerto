@@ -22,5 +22,6 @@ require_once __DIR__ . '/../models/class.uiComponents.php';
 require_once __DIR__ . '/../models/class.modals.php';
 require_once __DIR__ . '/../models/class.contract.php';
 require_once __DIR__ . '/../models/class.excel.php';
+require_once __DIR__ . '/../models/class.coolCarriers.php';
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../functions/functions.php';

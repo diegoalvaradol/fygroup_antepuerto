@@ -1,0 +1,354 @@
+/* =====================================================
+   COOL CARRIERS
+===================================================== */
+:root {
+  --cc-primary: #003152;
+  --cc-secondary: #24445f;
+  --cc-accent: #168de2;
+  --cc-background: #f2f6fa;
+  --cc-border: #dce5ed;
+  --cc-text: #263746;
+  --cc-muted: #7b8fa2;
+  --cc-white: #ffffff;
+}
+
+/* =====================================================
+   ENCABEZADO DE IMPRESIÓN
+===================================================== */
+.cc-print-header {
+  display: none;
+  width: 100%;
+  align-items: center;
+  gap: 25px;
+  padding: 15px 0 20px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--cc-primary);
+}
+
+.cc-print-logo {
+  flex: 0 0 150px;
+}
+
+.cc-print-logo img {
+  display: block;
+  max-width: 140px;
+  max-height: 65px;
+  object-fit: contain;
+}
+
+.cc-print-info {
+  flex: 1;
+}
+
+.cc-print-info h2 {
+  margin: 0 0 12px;
+  color: var(--cc-primary);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.cc-print-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 25px;
+}
+
+.cc-print-metadata p {
+  margin: 0;
+  color: var(--cc-text);
+  font-size: 11px;
+}
+
+/* =====================================================
+   ENCABEZADO DE RESULTADOS
+===================================================== */
+.cc-results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.cc-results-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* =====================================================
+   RESULTADOS
+===================================================== */
+.cc-results-container {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.cc-itinerary {
+  width: 100%;
+  min-width: 0;
+}
+
+.cc-itinerary-heading {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.cc-trade-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  background: var(--cc-primary);
+  color: var(--cc-white);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  border-radius: 4px;
+}
+
+/* =====================================================
+   CONTENEDOR DE TARJETAS
+===================================================== */
+.cc-itinerary-container {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  overflow-x: auto;
+  padding: 2px 2px 10px;
+}
+
+/* =====================================================
+   TARJETAS
+===================================================== */
+.cc-card {
+  flex: 0 0 230px;
+  min-width: 230px;
+  overflow: hidden;
+  background: var(--cc-white);
+  border: 1px solid var(--cc-border);
+  border-radius: 7px;
+  box-shadow: 0 2px 7px rgba(0, 31, 53, 0.06);
+}
+
+.cc-card-week {
+  border-top: 3px solid var(--cc-primary);
+}
+
+.cc-card-port {
+  border-top: 3px solid var(--cc-accent);
+}
+
+/* =====================================================
+   CABECERA DE TARJETAS
+===================================================== */
+.cc-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 10px 12px;
+  background: var(--cc-background);
+  border-bottom: 1px solid var(--cc-border);
+  color: var(--cc-primary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cc-card-header i {
+  color: var(--cc-accent);
+}
+
+/* =====================================================
+   CUERPO DE TARJETAS
+===================================================== */
+.cc-card-body {
+  padding: 12px;
+}
+
+.cc-vessel {
+  margin-bottom: 10px;
+  color: var(--cc-primary);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.cc-carrier {
+  margin-bottom: 12px;
+  color: var(--cc-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cc-cutoff {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 9px;
+  border-top: 1px solid var(--cc-border);
+  color: var(--cc-text);
+  font-size: 11px;
+}
+
+.cc-cutoff strong {
+  color: var(--cc-muted);
+  font-size: 10px;
+}
+
+.cc-cutoff span {
+  color: var(--cc-primary);
+  font-weight: 700;
+}
+
+/* =====================================================
+   INFORMACIÓN DE PUERTOS
+===================================================== */
+.cc-port-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 7px 0;
+  border-bottom: 1px solid #edf1f5;
+  color: var(--cc-text);
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.cc-port-detail:first-child {
+  padding-top: 0;
+}
+
+.cc-port-detail:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.cc-port-detail strong {
+  color: var(--cc-muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.cc-port-detail span {
+  color: var(--cc-text);
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media (max-width: 767.98px) {
+  .cc-results-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .cc-results-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .cc-card {
+    flex-basis: 220px;
+    min-width: 220px;
+  }
+}
+
+/* =====================================================
+   IMPRESIÓN
+===================================================== */
+@page {
+  size: landscape;
+  margin: 10mm;
+}
+
+@media print {
+  * {
+    box-sizing: border-box !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .no-print,
+  .cc-results-header,
+  nav,
+  header,
+  footer,
+  .sidebar,
+  .navbar {
+    display: none !important;
+  }
+
+  .cc-print-header {
+    display: flex !important;
+  }
+
+  .cc-results-container {
+    display: block !important;
+  }
+
+  .cc-itinerary {
+    width: 100% !important;
+    margin-bottom: 18px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cc-itinerary-heading {
+    margin-bottom: 7px !important;
+  }
+
+  .cc-itinerary-container {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  .cc-card {
+    flex: 1 1 180px !important;
+    min-width: 180px !important;
+    max-width: 250px !important;
+    box-shadow: none !important;
+    border: 1px solid #cbd5df !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cc-card-week {
+    border-top: 3px solid var(--cc-primary) !important;
+  }
+
+  .cc-card-port {
+    border-top: 3px solid var(--cc-accent) !important;
+  }
+
+  .cc-card-header {
+    background: #f2f6fa !important;
+  }
+
+  .cc-trade-label {
+    background: var(--cc-primary) !important;
+    color: #fff !important;
+  }
+
+  .cc-card-body {
+    padding: 9px !important;
+  }
+}

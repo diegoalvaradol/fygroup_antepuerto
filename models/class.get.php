@@ -600,16 +600,6 @@ class get
     }
 
     /**
-          'Modelo' => 'Modelo',
-          'Planvital' => 'Planvital',
-          'Provida' => 'Provida',
-          'Uno' => 'Uno',
-        ];
-
-        return $arrayAFP;
-    }
-
-    /**
      * Method arrayCivilStatus //Array de estado civil
      *
      * @return array
@@ -654,6 +644,25 @@ class get
         ];
 
         return $arrayPositions;
+    }
+
+    /**
+     * Method getTradeLabel // Array de servicios según costa de Cool Carriers
+     *
+     * @return array
+     */
+    public static function getTradeLabel($tradeId)
+    {
+        $trades = [
+            1 => 'NEUR',
+            48 => 'PERUEC',
+            35 => 'SBUSA',
+            46 => 'MBRA',
+            3 => 'USEC',
+            4 => 'USWC',
+        ];
+
+        return $trades[(int) $tradeId] ?? 'N/A';
     }
 
 }
